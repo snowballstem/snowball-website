@@ -1,4 +1,4 @@
-// Generated from italian.sbl by Snowball 3.2.0 - https://snowballstem.org/
+// Generated from italian.sbl by Snowball 3.2.1 - https://snowballstem.org/
 
 // deno-lint-ignore-file ban-unused-ignore no-constant-condition no-empty prefer-const
 
