@@ -56,6 +56,7 @@ language - we have marked our recommended option in bold:
   </ul>
   <li><a href="/algorithms/arabic/stemmer.html">Arabic</a></li>
   <li><a href="/algorithms/armenian/stemmer.html">Armenian</a></li>
+  <li><a href="/algorithms/azerbaijani/stemmer.html">Azerbaijani</a></li>
   <li><a href="/algorithms/basque/stemmer.html">Basque (Euskara)</a></li>
   <li><a href="/algorithms/esperanto/stemmer.html">Esperanto</a></li>
   <li><a href="/algorithms/greek/stemmer.html">Greek</a></li>
