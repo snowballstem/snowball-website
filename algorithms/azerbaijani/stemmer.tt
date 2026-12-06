@@ -1,0 +1,149 @@
+[% header('Azerbaijani stemming algorithm') %]
+
+<h2>Links to resources</h2>
+
+<ul>
+[% algorithm_lis('azerbaijani', 'Azerbaijani', 'https://en.wikipedia.org/wiki/Azerbaijani_language') %]
+</ul>
+
+[% algorithm_vocab([16, 'kitab', 'şəhər']) %]
+
+<p>
+This stemmer for Azerbaijani (North Azerbaijani, written in the Latin alphabet) was developed
+and contributed by Ismat Samadov.
+</p>
+
+<h2>The stemming algorithm</h2>
+
+<p>
+Azerbaijani is agglutinative: a noun takes a plural, a possessive and a case, in that order,
+each with a vowel that follows the last vowel before it. The stemmer takes these off a word,
+from the outside in, and leaves verbs and derivational suffixes alone. Its input is one word,
+lower-cased with <b>I</b> as <b>ı</b> and <b>İ</b> as <b>i</b>.
+</p>
+
+<p>
+The following letters are vowels:
+</p>
+
+<DL><DD>
+    <B><I>a &nbsp; ı &nbsp; o &nbsp; u &nbsp; e &nbsp; ə &nbsp; i &nbsp; ö &nbsp; ü</I></B>
+</DL>
+
+<p>
+<i>A</i> stands for the two-way vowel of an ending (<b>a</b> after a, ı, o and u; <b>ə</b>
+after e, ə, i, ö and ü) and <i>I</i> for the four-way one (<b>ı</b> after a and ı, <b>i</b>
+after e, ə and i, <b>u</b> after o and u, <b>ü</b> after ö and ü). A letter in brackets is a
+buffer consonant, written only after a vowel.
+</p>
+
+<p>
+At most one of each of these is removed, from the outside in:
+</p>
+
+<ol>
+<li>the predicative <i>-dIr</i> (mühasibdir);</li>
+<li><i>-kI</i> after a locative (Bakıdakı, Gəncədəki);</li>
+<li>one case: <i>-dAn, -dA, -(y)lA, -(n)In, -(y)A, -nI</i>, or after a possessive the same
+    cases with an <b>n</b> (şöbəsindən, şöbəsinə);</li>
+<li>the possessive: <i>-lArI</i> (mühasibləri) or the third person's <i>-(s)I</i>
+    (köməkçisi, mühasibi);</li>
+<li>the plural <i>-lAr</i>;</li>
+<li>a final vowel after a consonant;</li>
+</ol>
+
+<p>
+and then a <b>k</b> or <b>q</b> that became <b>y</b> or <b>ğ</b> before a vowel-initial ending
+is written back (dəstəyi &rarr; dəstək, avadanlığı &rarr; avadanlıq).
+</p>
+
+<h2>Why each rule is there</h2>
+
+<p>
+<b>Vowel harmony.</b> An ending is only taken when its vowel agrees with the last vowel before
+it. This is what tells an ending from the end of a word: <i>media</i> and <i>kafedra</i> keep
+their <b>a</b> (after <b>i</b> and <b>e</b> the dative would be <b>ə</b>), and so do the
+Arabic adjectives in <b>-i</b> that do not follow harmony (<i>siyasi</i>, <i>iqtisadi</i>).
+</p>
+
+<p>
+<b>Buffer consonants only after a vowel.</b> The <b>s</b> of the possessive, the <b>n</b> of
+the genitive, the accusative and the cases after a possessive, and the <b>y</b> of the dative
+and of <i>ilə</i> come only after a vowel. Where both readings fit &ndash; a vowel, then
+<b>s</b>, <b>n</b> or <b>y</b>, then the ending &ndash; the buffer reading is taken for
+<b>s</b> and <b>y</b>, which on a 30,000-word Wikipedia vocabulary is right about 95% of the
+time (<i>şöbəsi</i> is şöbə + si). For <b>n</b> it is not taken after <b>o</b>, as a noun
+ending in <b>-on</b> (telefon, rayon, London) is far commoner than one ending in <b>-o</b>
+(radio, kino), and after <b>a</b> only in <b>-ya</b>: nouns ending in <b>-an</b> (zaman,
+insan, Azərbaycan, the <i>-stan</i> countries) outnumber those ending in <b>-a</b>, except the
+ones in <b>-ya</b> (Rusiya, akademiya, dünya). The <b>s</b> of <i>-şünas</i> is never a
+buffer (musiqişünası).
+</p>
+
+<p>
+<b>How much of the word an ending must leave.</b> An ending that begins with a consonant (the
+plural, <i>-dA</i>, <i>-dAn</i>, <i>-dIr</i>) leaves at least two letters, as many common
+nouns have two or three (<i>illər, ildə, evdə, qızlar</i>). Every other ending leaves four, and
+a one-letter ending five where the letter before it could be a buffer, so that <i>Bakı</i>,
+<i>atası</i> and <i>qızı</i> keep their last vowel. A case after a possessive is taken however
+short the word, so that <i>arasında</i> is <i>arası</i> rather than <i>arasın</i>.
+</p>
+
+<p>
+<b>Only the third person's possessive.</b> The first and second persons' <i>-(I)m</i>,
+<i>-(I)n</i>, <i>-(I)mIz</i> and <i>-(I)nIz</i> are left: nouns such as <i>müəllim</i>,
+<i>həkim</i>, <i>maşın</i> and <i>qadın</i> end like them, and they are rare in the text a
+search engine indexes.
+</p>
+
+<p>
+<b>The final vowel.</b> A one-letter ending (the dative's <i>-A</i>, the possessive's and the
+accusative's <i>-I</i>) cannot be told from a noun's own last vowel, so a harmonic final vowel
+after a consonant is taken from every form: <i>sürücü</i>, <i>sürücüsü</i>, <i>sürücülər</i>
+and <i>sürücüyə</i> are all <i>sürüc</i>.
+</p>
+
+<p>
+<b>k and q written back.</b> At the end of a word of two syllables or more, <b>k</b> becomes
+<b>y</b> and <b>q</b> becomes <b>ğ</b> before a vowel. The stemmer reverses this only when the
+innermost ending it took began with a vowel, and <b>y</b> only after <b>ə, i, ö, ü</b>: a word
+ending in <b>-ey</b> is a loanword whose <b>y</b> is its own (<i>lisey</i>, <i>muzey</i>).
+</p>
+
+<p>
+<b>Two words protected.</b> <i>Türkiyə</i> and <i>Qarabağ</i> end like an ending
+(<i>türki + yə</i>) or like a softened <b>q</b>; no ending is taken from inside them.
+</p>
+
+<p>
+<b>No derivational suffixes and no verbs.</b> <i>-çI</i>, <i>-lIq</i>, <i>-lI</i> and
+<i>-sIz</i> make new words (<i>mühafizəçi</i>, a guard, is not <i>mühafizə</i>, protection).
+Verb endings would need rules of their own and would cut nouns that end like them.
+</p>
+
+<p>
+<b>Words typed without the Azerbaijani letters</b> (<i>muhasibe</i> for <i>mühasibə</i>) are
+left alone: folding ə, ı, ö and ü away loses the vowel harmony the rules depend on.
+</p>
+
+<h2>Where it is still wrong</h2>
+
+<ul>
+<li>Nouns ending in a vowel and <b>s</b> lose the <b>s</b> in the possessive:
+    <i>mühəndisi</i> &rarr; <i>mühənd</i>, while <i>mühəndis</i> stays.</li>
+<li>Nouns ending in <b>-In</b> lose it in some forms: <i>maşında</i> &rarr; <i>maşı</i>,
+    <i>termin</i> &rarr; <i>term</i>.</li>
+<li>Nouns ending in <b>-dA</b> read as locatives: <i>qayda</i> &rarr; <i>qay</i>,
+    <i>abidə</i> &rarr; <i>abi</i>; so does a <b>d</b>-final noun's dative: <i>kəndə</i>
+    &rarr; <i>kən</i>.</li>
+<li>A vowel that drops before an ending is not restored: <i>şəkil</i> and <i>şəkli</i>,
+    <i>sinif</i> and <i>sinfi</i> stay apart.</li>
+<li>Nouns ending in <b>-a</b> keep an <b>n</b> in the genitive and accusative
+    (<i>Amerikanın</i> &rarr; <i>amerikan</i>), the price of reading <i>-an</i> nouns right.</li>
+</ul>
+
+<h2>The full algorithm in Snowball</h2>
+
+[% highlight_file('azerbaijani') %]
+
+[% footer %]
