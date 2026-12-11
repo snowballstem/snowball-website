@@ -139,9 +139,9 @@ frequency count behind them.
      <i>-йтын/-йтін</i> (<i>жасайтын</i> gives <i>жаса</i>).  With a nominal
      suffix on top the nominal chain again reads <i>-ын</i> as possessive
      plus accusative, so <i>жасайтынын</i> gives <i>жасайт</i>.  The
-     participle entries for <i>-атын/-етін</i> in the code are therefore
-     never reached, and removing them changes no word in the sample
-     vocabulary.
+     participle table therefore has no <i>-атын/-етін/-йтын/-йтін</i>
+     entries.  Those strings cannot match, and putting them back changes
+     no word in the sample vocabulary.
 <li> The reflexive <i>-ын/-ін</i>, on the argument that it ends too many
      roots (<i>дайын</i>, <i>ақын</i>, <i>тұрғын</i>, <i>жақын</i>).  That
      argument protects those words only from the verb chain.  The nominal
@@ -246,8 +246,8 @@ benefit from a native speaker's or a maintainer's view:
      <i>болат</i>), while vowel-stem <i>жасайтын</i> gives <i>жаса</i>.  Is
      the judgment that <i>-ат/-ет</i> noun + possessive + accusative
      outnumbers participle + <i>-ын</i> plausible for news and Wikipedia
-     text?  The participle entries for <i>-атын/-етін</i> are unreachable
-     and could be removed.
+     text?  The participle table does not list them, because that reading
+     is never reached.
 <li> One-syllable <i>-ған/-ып</i> forms (<i>болған</i>, <i>болып</i>,
      <i>айтқан</i>, <i>келген</i>) stay whole and are indexed apart from
      <i>бол</i>, <i>айт</i>, <i>кел</i>.  Is that acceptable, and are
