@@ -204,16 +204,14 @@ Here is a sample of Yiddish vocabulary, with the stemmed forms that will be gene
 <p>We setup the following groupings:</p>
 
 <dl>
-  <dt>Niked</dt>
-  <dd>All niked used in Yiddish and Hebrew</dd>
   <dt>AlefBeys</dt>
   <dd>
-    All actual letters in the Hebrew alphabet, including:
+    Letters in the Hebrew alphabet, including:
     <ul>
     <li>The alphabet itself: א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת</li>
-    <li>Final consonants: ך ם ן ף ץ</li>
     <li>Ligatures: װ ױ ײ</li>
     </ul>
+    We exclude the final consonants here as they are normalised to non-final forms early on: ך ם ן ף ץ</li>
   </dd>
   <dt>Vowel</dt>
   <dd>א ו י ע ױ ײ</dd>
@@ -227,7 +225,7 @@ Here is a sample of Yiddish vocabulary, with the stemmed forms that will be gene
   <li>We replace ו י, where the י is not a יִ, with ױ.</li>
   <li>We replace two י, where the second one is not a יִ, with ײ.</li>
   <li>We replace final forms (e.g. ץ) with their normal form (e.g. צ).</li>
-  <li>We remove all niked.</li>
+  <li>We remove all niked used in Yiddish and Hebrew.</li>
 </ul>
 
 <h3>Marking regions</h3>
@@ -299,13 +297,13 @@ Here is a sample of Yiddish vocabulary, with the stemmed forms that will be gene
   <li>Delete the verb ending: סט.</li>
 </ul>
 
-<p>Second pass - after the first pass, do the following to the remaining stem:</p>
+<p>Second pass - after the first pass, do the following to the remaining step:</p>
 <ul>
   <li>Delete noun endings: ונג, הײט, קײט, יקײט, שאַפֿט.</li>
   <li>Delete the diminutive ending ל if it follows a consonant.</li>
 </ul>
 
-<p>Third pass - after the second pass, do the following to the remaining stem:</p>
+<p>Third pass - after the second pass, do the following to the remaining step:</p>
 <ul>
   <li>Delete the adjective endings יק, יג, ניק, דיק, יש, for words like אָפהענגיקײט.</li>
   <ul>
