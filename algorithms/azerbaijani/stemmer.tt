@@ -106,8 +106,9 @@ and <i>sürücüyə</i> are all <i>sürüc</i>.
 <p>
 <b>k and q written back.</b> At the end of a word of two syllables or more, <b>k</b> becomes
 <b>y</b> and <b>q</b> becomes <b>ğ</b> before a vowel. The stemmer reverses this only when the
-innermost ending it took began with a vowel, and <b>y</b> only after <b>ə, i, ö, ü</b>: a word
-ending in <b>-ey</b> is a loanword whose <b>y</b> is its own (<i>lisey</i>, <i>muzey</i>).
+innermost ending it took began with a vowel, and <b>y</b> only after <b>ə, i, ü</b>: a word
+ending in <b>-ey</b> is a loanword whose <b>y</b> is its own (<i>lisey</i>, <i>muzey</i>), and
+<b>ö</b> keeps to a word's first syllable, so no word of two syllables or more ends in <b>-ök</b>.
 </p>
 
 <p>
