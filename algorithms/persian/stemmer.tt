@@ -45,11 +45,16 @@ Before prefix stripping, tokens are normalized to a canonical Persian script:
   <ul>
   <li>Arabic <em>kaf</em> (U+0643) &rarr; Persian <em>kaf</em> (U+06A9),</li>
   <li>Arabic <em>ye</em> (U+064A) / <em>ye with hamza</em> (U+0626) &rarr; Persian <em>ye</em> (U+06CC),</li>
-  <li>Arabic <em>te marbuta</em> (U+0629) / <em>heh with hamza</em> (U+06C1) &rarr; Persian <em>heh</em> (U+0647),</li>
+  <li>Arabic <em>te marbuta</em> (U+0629) / <em>heh goal</em> (U+06C1) &rarr; Persian <em>heh</em> (U+0647),</li>
   <li>Arabic <em>alef with hamza above</em> (U+0623) / <em>alef with hamza below</em> (U+0625) &rarr; Persian <em>alef</em> (U+0627),</li>
   <li>Arabic <em>vav with hamza</em> (U+0624) &rarr; Persian <em>vav</em> (U+0648).</li>
   </ul>
 </li>
+<li>Ezafe after a silent <em>heh</em> may be written with a zero-width
+non-joiner and <em>ye</em>, as <em>heh with yeh above</em> (U+06C0), or as
+<em>heh</em> followed by <em>hamza above</em> (U+0654).  The last two are
+mapped to plain <em>heh</em> (U+0647): U+06C0 is replaced, and
+<em>hamza above</em> is deleted wherever it appears.</li>
 <li>Zero-width joiners (U+200D) and ASCII spaces are deleted (typically text
 will be split into words at ASCII space so it won't appear in input to the
 stemmer, but it is cheap to handle).</li>
