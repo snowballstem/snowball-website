@@ -28,7 +28,7 @@ const /**@type {Array<number>}*/ g_round_front_vowel = [65];
 
 const /**@type {Array<number>}*/ g_n_buffer_vowel = [17, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 130, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16];
 
-const /**@type {Array<number>}*/ g_soft_vowel = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1];
+const /**@type {Array<number>}*/ g_soft_vowel = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1];
 
 import B from './base-stemmer.js'
 
@@ -47,8 +47,7 @@ export default class extends B {
                 if (!(this.in_grouping_b(g_n_buffer_vowel, 101, 601))) break lab1;
                 break lab0;
             }
-            if (!(this.eq_s_b("a"))) return false;
-            if (!(this.eq_s_b("y"))) return false;
+            if (!(this.eq_s_b("ya"))) return false;
         }
         return true;
     }
@@ -182,436 +181,474 @@ export default class extends B {
         let /**@type {boolean}*/ B_vowel_ending;
         let /**@type {number}*/ I_protect;
         let /**@type {number}*/ I_p2;
+        // deno-lint-ignore no-unused-labels
+        lab0: {
+            const /**@type {number}*/ v_1 = this.c;
+            // deno-lint-ignore no-unused-labels
+            lab1: {
+                this.bra = this.c;
+                if (!(this.eq_s("\u0131"))) break lab1;
+                this.ket = this.c;
+                this.slice_from("i");
+            }
+            this.c = v_1;
+            const /**@type {number}*/ v_2 = this.c;
+            // deno-lint-ignore no-unused-labels
+            lab2: {
+                while (true) {
+                    const /**@type {number}*/ v_3 = this.c;
+                    // deno-lint-ignore no-unused-labels
+                    lab3: {
+                        // deno-lint-ignore no-unused-labels
+                        golab4: while (true)
+                        {
+                            const /**@type {number}*/ v_4 = this.c;
+                            // deno-lint-ignore no-unused-labels
+                            lab5: {
+                                if (!(this.eq_s("i"))) break lab5;
+                                this.bra = this.c;
+                                if (!(this.eq_s("\u0307"))) break lab5;
+                                this.ket = this.c;
+                                this.slice_del();
+                                this.c = v_4;
+                                break golab4;
+                            }
+                            this.c = v_4;
+                            if (this.c >= this.limit) break lab3;
+                            this.c++;
+                        }
+                        continue;
+                    }
+                    this.c = v_3;
+                    break;
+                }
+            }
+            this.c = v_2;
+        }
         B_vowel_ending = false;
-        const /**@type {number}*/ v_1 = this.c;
-        for (let /**@type {number}*/ v_2 = 2; v_2 > 0; v_2--)
+        const /**@type {number}*/ v_5 = this.c;
+        for (let /**@type {number}*/ v_6 = 2; v_6 > 0; v_6--)
         {
             if (!this.go_out_grouping(g_vowel, 97, 601)) return false;
             this.c++;
         }
-        this.c = v_1;
+        this.c = v_5;
         // deno-lint-ignore no-unused-labels
-        lab0: {
+        lab6: {
             I_p2 = this.limit;
             this.#I_p4 = this.limit;
             this.#I_p5 = this.limit;
-            const /**@type {number}*/ v_3 = this.c;
+            const /**@type {number}*/ v_7 = this.c;
             // deno-lint-ignore no-unused-labels
-            lab1: {
-                if (this.c + 2 > this.limit) break lab1;
+            lab7: {
+                if (this.c + 2 > this.limit) break lab7;
                 this.c += 2;
                 I_p2 = this.c;
             }
-            this.c = v_3;
-            const /**@type {number}*/ v_4 = this.c;
+            this.c = v_7;
+            const /**@type {number}*/ v_8 = this.c;
             // deno-lint-ignore no-unused-labels
-            lab2: {
-                if (this.c + 4 > this.limit) break lab2;
+            lab8: {
+                if (this.c + 4 > this.limit) break lab8;
                 this.c += 4;
                 this.#I_p4 = this.c;
             }
-            this.c = v_4;
-            const /**@type {number}*/ v_5 = this.c;
+            this.c = v_8;
+            const /**@type {number}*/ v_9 = this.c;
             // deno-lint-ignore no-unused-labels
-            lab3: {
-                if (this.c + 5 > this.limit) break lab3;
+            lab9: {
+                if (this.c + 5 > this.limit) break lab9;
                 this.c += 5;
                 this.#I_p5 = this.c;
             }
-            this.c = v_5;
+            this.c = v_9;
             I_protect = 0;
-            const /**@type {number}*/ v_6 = this.c;
+            const /**@type {number}*/ v_10 = this.c;
             // deno-lint-ignore no-unused-labels
-            lab4: {
-                if (this.find_among(a_0) === 0) break lab4;
+            lab10: {
+                if (this.find_among(a_0) === 0) break lab10;
                 I_protect = this.c;
             }
-            this.c = v_6;
+            this.c = v_10;
             // deno-lint-ignore no-unused-labels
-            lab5: {
-                if (/**@type {boolean}*/(I_p2 >= I_protect)) break lab5;
+            lab11: {
+                if (/**@type {boolean}*/(I_p2 >= I_protect)) break lab11;
                 I_p2 = I_protect;
             }
             // deno-lint-ignore no-unused-labels
-            lab6: {
-                if (/**@type {boolean}*/(this.#I_p4 >= I_protect)) break lab6;
+            lab12: {
+                if (/**@type {boolean}*/(this.#I_p4 >= I_protect)) break lab12;
                 this.#I_p4 = I_protect;
             }
             // deno-lint-ignore no-unused-labels
-            lab7: {
-                if (/**@type {boolean}*/(this.#I_p5 >= I_protect)) break lab7;
+            lab13: {
+                if (/**@type {boolean}*/(this.#I_p5 >= I_protect)) break lab13;
                 this.#I_p5 = I_protect;
             }
         }
         this.limit_backward = this.c; this.c = this.limit;
         // deno-lint-ignore no-unused-labels
-        lab8: {
-            const /**@type {number}*/ v_7 = this.limit - this.c;
+        lab14: {
+            const /**@type {number}*/ v_11 = this.limit - this.c;
             // deno-lint-ignore no-unused-labels
-            lab9: {
+            lab15: {
                 this.ket = this.c;
-                if (!(this.eq_s_b("r"))) break lab9;
-                if (!this.#r_I()) break lab9;
-                if (!(this.eq_s_b("d"))) break lab9;
-                if (/**@type {boolean}*/(I_p2 > this.c)) break lab9;
+                if (!(this.eq_s_b("r"))) break lab15;
+                if (!this.#r_I()) break lab15;
+                if (!(this.eq_s_b("d"))) break lab15;
+                if (/**@type {boolean}*/(I_p2 > this.c)) break lab15;
                 this.bra = this.c;
                 this.slice_del();
                 B_vowel_ending = false;
             }
-            this.c = this.limit - v_7;
-            const /**@type {number}*/ v_8 = this.limit - this.c;
-            // deno-lint-ignore no-unused-labels
-            lab10: {
-                this.ket = this.c;
-                // deno-lint-ignore no-unused-labels
-                lab11: {
-                    const /**@type {number}*/ v_9 = this.limit - this.c;
-                    // deno-lint-ignore no-unused-labels
-                    lab12: {
-                        if (!(this.eq_s_b("\u0131"))) break lab12;
-                        if (!(this.eq_s_b("k"))) break lab12;
-                        const /**@type {number}*/ v_10 = this.limit - this.c;
-                        if (!(this.eq_s_b("a"))) break lab12;
-                        if (!(this.eq_s_b("d"))) break lab12;
-                        this.c = this.limit - v_10;
-                        break lab11;
-                    }
-                    this.c = this.limit - v_9;
-                    if (!(this.eq_s_b("i"))) break lab10;
-                    if (!(this.eq_s_b("k"))) break lab10;
-                    const /**@type {number}*/ v_11 = this.limit - this.c;
-                    if (!(this.eq_s_b("\u0259"))) break lab10;
-                    if (!(this.eq_s_b("d"))) break lab10;
-                    this.c = this.limit - v_11;
-                }
-                this.bra = this.c;
-                this.slice_del();
-                B_vowel_ending = false;
-            }
-            this.c = this.limit - v_8;
+            this.c = this.limit - v_11;
             const /**@type {number}*/ v_12 = this.limit - this.c;
             // deno-lint-ignore no-unused-labels
-            lab13: {
+            lab16: {
+                this.ket = this.c;
                 // deno-lint-ignore no-unused-labels
-                lab14: {
+                lab17: {
                     const /**@type {number}*/ v_13 = this.limit - this.c;
                     // deno-lint-ignore no-unused-labels
-                    lab15: {
-                        this.ket = this.c;
-                        // deno-lint-ignore no-unused-labels
-                        lab16: {
-                            const /**@type {number}*/ v_14 = this.limit - this.c;
-                            // deno-lint-ignore no-unused-labels
-                            lab17: {
-                                if (!(this.eq_s_b("n"))) break lab17;
-                                if (!this.#r_A()) break lab17;
-                                if (!(this.eq_s_b("d"))) break lab17;
-                                if (!(this.eq_s_b("n"))) break lab17;
-                                break lab16;
-                            }
-                            this.c = this.limit - v_14;
-                            // deno-lint-ignore no-unused-labels
-                            lab18: {
-                                if (!this.#r_A()) break lab18;
-                                if (!(this.eq_s_b("d"))) break lab18;
-                                if (!(this.eq_s_b("n"))) break lab18;
-                                break lab16;
-                            }
-                            this.c = this.limit - v_14;
-                            // deno-lint-ignore no-unused-labels
-                            lab19: {
-                                if (!(this.eq_s_b("n"))) break lab19;
-                                if (!this.#r_I()) break lab19;
-                                if (!(this.eq_s_b("n"))) break lab19;
-                                break lab16;
-                            }
-                            this.c = this.limit - v_14;
-                            // deno-lint-ignore no-unused-labels
-                            lab20: {
-                                if (!this.#r_A()) break lab20;
-                                if (!(this.eq_s_b("n"))) break lab20;
-                                break lab16;
-                            }
-                            this.c = this.limit - v_14;
-                            if (!this.#r_I()) break lab15;
-                            if (!(this.eq_s_b("n"))) break lab15;
-                        }
-                        this.bra = this.c;
-                        const /**@type {number}*/ v_15 = this.limit - this.c;
-                        // deno-lint-ignore no-unused-labels
-                        lab21: {
-                            const /**@type {number}*/ v_16 = this.limit - this.c;
-                            // deno-lint-ignore no-unused-labels
-                            lab22: {
-                                if (!this.#r_I()) break lab22;
-                                if (!(this.eq_s_b("r"))) break lab22;
-                                if (!this.#r_A()) break lab22;
-                                if (!(this.eq_s_b("l"))) break lab22;
-                                break lab21;
-                            }
-                            this.c = this.limit - v_16;
-                            if (!this.#r_I()) break lab15;
-                            // deno-lint-ignore no-unused-labels
-                            lab23: {
-                                const /**@type {number}*/ v_17 = this.limit - this.c;
-                                // deno-lint-ignore no-unused-labels
-                                lab24: {
-                                    if (!(this.eq_s_b("s"))) break lab24;
-                                    const /**@type {number}*/ v_18 = this.limit - this.c;
-                                    if (!(this.in_grouping_b(g_vowel, 97, 601))) break lab24;
-                                    this.c = this.limit - v_18;
-                                    break lab23;
-                                }
-                                this.c = this.limit - v_17;
-                                const /**@type {number}*/ v_19 = this.limit - this.c;
-                                if (!(this.out_grouping_b(g_vowel, 97, 601))) break lab15;
-                                this.c = this.limit - v_19;
-                            }
-                            if (/**@type {boolean}*/(I_p2 > this.c)) break lab15;
-                        }
-                        this.c = this.limit - v_15;
-                        this.slice_del();
-                        B_vowel_ending = false;
-                        break lab14;
+                    lab18: {
+                        if (!(this.eq_s_b("k\u0131"))) break lab18;
+                        const /**@type {number}*/ v_14 = this.limit - this.c;
+                        if (!(this.eq_s_b("da"))) break lab18;
+                        this.c = this.limit - v_14;
+                        break lab17;
                     }
                     this.c = this.limit - v_13;
-                    // deno-lint-ignore no-unused-labels
-                    lab25: {
-                        this.ket = this.c;
-                        // deno-lint-ignore no-unused-labels
-                        lab26: {
-                            const /**@type {number}*/ v_20 = this.limit - this.c;
-                            // deno-lint-ignore no-unused-labels
-                            lab27: {
-                                if (!(this.eq_s_b("n"))) break lab27;
-                                if (!this.#r_A()) break lab27;
-                                if (!(this.eq_s_b("d"))) break lab27;
-                                if (/**@type {boolean}*/(I_p2 > this.c)) break lab27;
-                                break lab26;
-                            }
-                            this.c = this.limit - v_20;
-                            // deno-lint-ignore no-unused-labels
-                            lab28: {
-                                if (!this.#r_A()) break lab28;
-                                if (!(this.eq_s_b("d"))) break lab28;
-                                if (/**@type {boolean}*/(I_p2 > this.c)) break lab28;
-                                break lab26;
-                            }
-                            this.c = this.limit - v_20;
-                            // deno-lint-ignore no-unused-labels
-                            lab29: {
-                                if (!this.#r_A()) break lab29;
-                                if (!(this.eq_s_b("l"))) break lab29;
-                                // deno-lint-ignore no-unused-labels
-                                lab30: {
-                                    const /**@type {number}*/ v_21 = this.limit - this.c;
-                                    // deno-lint-ignore no-unused-labels
-                                    lab31: {
-                                        if (!(this.eq_s_b("y"))) break lab31;
-                                        const /**@type {number}*/ v_22 = this.limit - this.c;
-                                        if (!(this.in_grouping_b(g_vowel, 97, 601))) break lab31;
-                                        this.c = this.limit - v_22;
-                                        if (/**@type {boolean}*/(this.#I_p4 > this.c)) break lab31;
-                                        break lab30;
-                                    }
-                                    this.c = this.limit - v_21;
-                                    const /**@type {number}*/ v_23 = this.limit - this.c;
-                                    if (!(this.out_grouping_b(g_vowel, 97, 601))) break lab29;
-                                    this.c = this.limit - v_23;
-                                    if (/**@type {boolean}*/(this.#I_p4 > this.c)) break lab29;
-                                }
-                                break lab26;
-                            }
-                            this.c = this.limit - v_20;
-                            // deno-lint-ignore no-unused-labels
-                            lab32: {
-                                if (!(this.eq_s_b("n"))) break lab32;
-                                if (!this.#r_I()) break lab32;
-                                if (!(this.eq_s_b("n"))) break lab32;
-                                const /**@type {number}*/ v_24 = this.limit - this.c;
-                                if (!this.#r_n_buffer()) break lab32;
-                                this.c = this.limit - v_24;
-                                if (/**@type {boolean}*/(this.#I_p4 > this.c)) break lab32;
-                                break lab26;
-                            }
-                            this.c = this.limit - v_20;
-                            // deno-lint-ignore no-unused-labels
-                            lab33: {
-                                if (!this.#r_A()) break lab33;
-                                if (!(this.eq_s_b("y"))) break lab33;
-                                const /**@type {number}*/ v_25 = this.limit - this.c;
-                                if (!(this.in_grouping_b(g_vowel, 97, 601))) break lab33;
-                                this.c = this.limit - v_25;
-                                if (/**@type {boolean}*/(this.#I_p4 > this.c)) break lab33;
-                                break lab26;
-                            }
-                            this.c = this.limit - v_20;
-                            if (!this.#r_I()) break lab25;
-                            if (!(this.eq_s_b("n"))) break lab25;
-                            const /**@type {number}*/ v_26 = this.limit - this.c;
-                            if (!this.#r_n_buffer()) break lab25;
-                            this.c = this.limit - v_26;
-                            if (/**@type {boolean}*/(this.#I_p4 > this.c)) break lab25;
-                        }
-                        this.bra = this.c;
-                        this.slice_del();
-                        B_vowel_ending = false;
-                        break lab14;
-                    }
-                    this.c = this.limit - v_13;
-                    this.ket = this.c;
-                    // deno-lint-ignore no-unused-labels
-                    lab34: {
-                        const /**@type {number}*/ v_27 = this.limit - this.c;
-                        // deno-lint-ignore no-unused-labels
-                        lab35: {
-                            if (!(this.eq_s_b("n"))) break lab35;
-                            if (!this.#r_I()) break lab35;
-                            const /**@type {number}*/ v_28 = this.limit - this.c;
-                            if (!(this.out_grouping_b(g_vowel, 97, 601))) break lab35;
-                            this.c = this.limit - v_28;
-                            if (/**@type {boolean}*/(this.#I_p4 > this.c)) break lab35;
-                            break lab34;
-                        }
-                        this.c = this.limit - v_27;
-                        if (!this.#r_A()) break lab13;
-                        const /**@type {number}*/ v_29 = this.limit - this.c;
-                        if (!(this.out_grouping_b(g_vowel, 97, 601))) break lab13;
-                        this.c = this.limit - v_29;
-                        if (!this.#r_R_one()) break lab13;
-                    }
-                    this.bra = this.c;
-                    this.slice_del();
-                    B_vowel_ending = true;
+                    if (!(this.eq_s_b("ki"))) break lab16;
+                    const /**@type {number}*/ v_15 = this.limit - this.c;
+                    if (!(this.eq_s_b("d\u0259"))) break lab16;
+                    this.c = this.limit - v_15;
                 }
+                this.bra = this.c;
+                this.slice_del();
+                B_vowel_ending = false;
             }
             this.c = this.limit - v_12;
-            const /**@type {number}*/ v_30 = this.limit - this.c;
+            const /**@type {number}*/ v_16 = this.limit - this.c;
             // deno-lint-ignore no-unused-labels
-            lab36: {
+            lab19: {
                 // deno-lint-ignore no-unused-labels
-                lab37: {
-                    const /**@type {number}*/ v_31 = this.limit - this.c;
+                lab20: {
+                    const /**@type {number}*/ v_17 = this.limit - this.c;
                     // deno-lint-ignore no-unused-labels
-                    lab38: {
+                    lab21: {
                         this.ket = this.c;
                         // deno-lint-ignore no-unused-labels
-                        lab39: {
-                            const /**@type {number}*/ v_32 = this.limit - this.c;
+                        lab22: {
+                            const /**@type {number}*/ v_18 = this.limit - this.c;
                             // deno-lint-ignore no-unused-labels
-                            lab40: {
-                                if (!this.#r_I()) break lab40;
-                                if (!(this.eq_s_b("r"))) break lab40;
-                                if (!this.#r_A()) break lab40;
-                                if (!(this.eq_s_b("l"))) break lab40;
-                                if (/**@type {boolean}*/(I_p2 > this.c)) break lab40;
-                                break lab39;
+                            lab23: {
+                                if (!(this.eq_s_b("n"))) break lab23;
+                                if (!this.#r_A()) break lab23;
+                                if (!(this.eq_s_b("nd"))) break lab23;
+                                break lab22;
                             }
-                            this.c = this.limit - v_32;
-                            if (!this.#r_I()) break lab38;
-                            if (!(this.eq_s_b("s"))) break lab38;
-                            const /**@type {number}*/ v_33 = this.limit - this.c;
-                            if (!(this.in_grouping_b(g_vowel, 97, 601))) break lab38;
-                            this.c = this.limit - v_33;
-                            {
-                                const /**@type {number}*/ v_34 = this.limit - this.c;
+                            this.c = this.limit - v_18;
+                            // deno-lint-ignore no-unused-labels
+                            lab24: {
+                                if (!this.#r_A()) break lab24;
+                                if (!(this.eq_s_b("nd"))) break lab24;
+                                break lab22;
+                            }
+                            this.c = this.limit - v_18;
+                            // deno-lint-ignore no-unused-labels
+                            lab25: {
+                                if (!(this.eq_s_b("n"))) break lab25;
+                                if (!this.#r_I()) break lab25;
+                                if (!(this.eq_s_b("n"))) break lab25;
+                                break lab22;
+                            }
+                            this.c = this.limit - v_18;
+                            // deno-lint-ignore no-unused-labels
+                            lab26: {
+                                if (!this.#r_A()) break lab26;
+                                if (!(this.eq_s_b("n"))) break lab26;
+                                break lab22;
+                            }
+                            this.c = this.limit - v_18;
+                            if (!this.#r_I()) break lab21;
+                            if (!(this.eq_s_b("n"))) break lab21;
+                        }
+                        this.bra = this.c;
+                        const /**@type {number}*/ v_19 = this.limit - this.c;
+                        // deno-lint-ignore no-unused-labels
+                        lab27: {
+                            const /**@type {number}*/ v_20 = this.limit - this.c;
+                            // deno-lint-ignore no-unused-labels
+                            lab28: {
+                                if (!this.#r_I()) break lab28;
+                                if (!(this.eq_s_b("r"))) break lab28;
+                                if (!this.#r_A()) break lab28;
+                                if (!(this.eq_s_b("l"))) break lab28;
+                                break lab27;
+                            }
+                            this.c = this.limit - v_20;
+                            if (!this.#r_I()) break lab21;
+                            // deno-lint-ignore no-unused-labels
+                            lab29: {
+                                const /**@type {number}*/ v_21 = this.limit - this.c;
                                 // deno-lint-ignore no-unused-labels
-                                lab41: {
-                                    const /**@type {number}*/ v_35 = this.limit - this.c;
-                                    if (!(this.eq_s_b("\u015F\u00FCna"))) break lab41;
-                                    this.c = this.limit - v_35;
-                                    break lab38;
+                                lab30: {
+                                    if (!(this.eq_s_b("s"))) break lab30;
+                                    const /**@type {number}*/ v_22 = this.limit - this.c;
+                                    if (!(this.in_grouping_b(g_vowel, 97, 601))) break lab30;
+                                    this.c = this.limit - v_22;
+                                    break lab29;
                                 }
-                                this.c = this.limit - v_34;
+                                this.c = this.limit - v_21;
+                                const /**@type {number}*/ v_23 = this.limit - this.c;
+                                if (!(this.out_grouping_b(g_vowel, 97, 601))) break lab21;
+                                this.c = this.limit - v_23;
                             }
-                            if (/**@type {boolean}*/(this.#I_p4 > this.c)) break lab38;
+                            if (/**@type {boolean}*/(I_p2 > this.c)) break lab21;
+                        }
+                        this.c = this.limit - v_19;
+                        this.slice_del();
+                        B_vowel_ending = false;
+                        break lab20;
+                    }
+                    this.c = this.limit - v_17;
+                    // deno-lint-ignore no-unused-labels
+                    lab31: {
+                        this.ket = this.c;
+                        // deno-lint-ignore no-unused-labels
+                        lab32: {
+                            const /**@type {number}*/ v_24 = this.limit - this.c;
+                            // deno-lint-ignore no-unused-labels
+                            lab33: {
+                                if (!(this.eq_s_b("n"))) break lab33;
+                                if (!this.#r_A()) break lab33;
+                                if (!(this.eq_s_b("d"))) break lab33;
+                                if (/**@type {boolean}*/(I_p2 > this.c)) break lab33;
+                                break lab32;
+                            }
+                            this.c = this.limit - v_24;
+                            // deno-lint-ignore no-unused-labels
+                            lab34: {
+                                if (!this.#r_A()) break lab34;
+                                if (!(this.eq_s_b("d"))) break lab34;
+                                if (/**@type {boolean}*/(I_p2 > this.c)) break lab34;
+                                break lab32;
+                            }
+                            this.c = this.limit - v_24;
+                            // deno-lint-ignore no-unused-labels
+                            lab35: {
+                                if (!this.#r_A()) break lab35;
+                                if (!(this.eq_s_b("l"))) break lab35;
+                                // deno-lint-ignore no-unused-labels
+                                lab36: {
+                                    const /**@type {number}*/ v_25 = this.limit - this.c;
+                                    // deno-lint-ignore no-unused-labels
+                                    lab37: {
+                                        if (!(this.eq_s_b("y"))) break lab37;
+                                        const /**@type {number}*/ v_26 = this.limit - this.c;
+                                        if (!(this.in_grouping_b(g_vowel, 97, 601))) break lab37;
+                                        this.c = this.limit - v_26;
+                                        if (/**@type {boolean}*/(this.#I_p4 > this.c)) break lab37;
+                                        break lab36;
+                                    }
+                                    this.c = this.limit - v_25;
+                                    const /**@type {number}*/ v_27 = this.limit - this.c;
+                                    if (!(this.out_grouping_b(g_vowel, 97, 601))) break lab35;
+                                    this.c = this.limit - v_27;
+                                    if (/**@type {boolean}*/(this.#I_p4 > this.c)) break lab35;
+                                }
+                                break lab32;
+                            }
+                            this.c = this.limit - v_24;
+                            // deno-lint-ignore no-unused-labels
+                            lab38: {
+                                if (!(this.eq_s_b("n"))) break lab38;
+                                if (!this.#r_I()) break lab38;
+                                if (!(this.eq_s_b("n"))) break lab38;
+                                const /**@type {number}*/ v_28 = this.limit - this.c;
+                                if (!this.#r_n_buffer()) break lab38;
+                                this.c = this.limit - v_28;
+                                if (/**@type {boolean}*/(this.#I_p4 > this.c)) break lab38;
+                                break lab32;
+                            }
+                            this.c = this.limit - v_24;
+                            // deno-lint-ignore no-unused-labels
+                            lab39: {
+                                if (!this.#r_A()) break lab39;
+                                if (!(this.eq_s_b("y"))) break lab39;
+                                const /**@type {number}*/ v_29 = this.limit - this.c;
+                                if (!(this.in_grouping_b(g_vowel, 97, 601))) break lab39;
+                                this.c = this.limit - v_29;
+                                if (/**@type {boolean}*/(this.#I_p4 > this.c)) break lab39;
+                                break lab32;
+                            }
+                            this.c = this.limit - v_24;
+                            if (!this.#r_I()) break lab31;
+                            if (!(this.eq_s_b("n"))) break lab31;
+                            const /**@type {number}*/ v_30 = this.limit - this.c;
+                            if (!this.#r_n_buffer()) break lab31;
+                            this.c = this.limit - v_30;
+                            if (/**@type {boolean}*/(this.#I_p4 > this.c)) break lab31;
                         }
                         this.bra = this.c;
                         this.slice_del();
                         B_vowel_ending = false;
-                        break lab37;
+                        break lab20;
                     }
-                    this.c = this.limit - v_31;
+                    this.c = this.limit - v_17;
                     this.ket = this.c;
-                    if (!this.#r_I()) break lab36;
-                    const /**@type {number}*/ v_36 = this.limit - this.c;
-                    if (!(this.out_grouping_b(g_vowel, 97, 601))) break lab36;
-                    this.c = this.limit - v_36;
-                    if (!this.#r_R_one()) break lab36;
+                    // deno-lint-ignore no-unused-labels
+                    lab40: {
+                        const /**@type {number}*/ v_31 = this.limit - this.c;
+                        // deno-lint-ignore no-unused-labels
+                        lab41: {
+                            if (!(this.eq_s_b("n"))) break lab41;
+                            if (!this.#r_I()) break lab41;
+                            const /**@type {number}*/ v_32 = this.limit - this.c;
+                            if (!(this.out_grouping_b(g_vowel, 97, 601))) break lab41;
+                            this.c = this.limit - v_32;
+                            if (/**@type {boolean}*/(this.#I_p4 > this.c)) break lab41;
+                            break lab40;
+                        }
+                        this.c = this.limit - v_31;
+                        if (!this.#r_A()) break lab19;
+                        const /**@type {number}*/ v_33 = this.limit - this.c;
+                        if (!(this.out_grouping_b(g_vowel, 97, 601))) break lab19;
+                        this.c = this.limit - v_33;
+                        if (!this.#r_R_one()) break lab19;
+                    }
                     this.bra = this.c;
                     this.slice_del();
                     B_vowel_ending = true;
                 }
             }
-            this.c = this.limit - v_30;
-            const /**@type {number}*/ v_37 = this.limit - this.c;
+            this.c = this.limit - v_16;
+            const /**@type {number}*/ v_34 = this.limit - this.c;
             // deno-lint-ignore no-unused-labels
             lab42: {
+                // deno-lint-ignore no-unused-labels
+                lab43: {
+                    const /**@type {number}*/ v_35 = this.limit - this.c;
+                    // deno-lint-ignore no-unused-labels
+                    lab44: {
+                        this.ket = this.c;
+                        // deno-lint-ignore no-unused-labels
+                        lab45: {
+                            const /**@type {number}*/ v_36 = this.limit - this.c;
+                            // deno-lint-ignore no-unused-labels
+                            lab46: {
+                                if (!this.#r_I()) break lab46;
+                                if (!(this.eq_s_b("r"))) break lab46;
+                                if (!this.#r_A()) break lab46;
+                                if (!(this.eq_s_b("l"))) break lab46;
+                                if (/**@type {boolean}*/(I_p2 > this.c)) break lab46;
+                                break lab45;
+                            }
+                            this.c = this.limit - v_36;
+                            if (!this.#r_I()) break lab44;
+                            if (!(this.eq_s_b("s"))) break lab44;
+                            const /**@type {number}*/ v_37 = this.limit - this.c;
+                            if (!(this.in_grouping_b(g_vowel, 97, 601))) break lab44;
+                            this.c = this.limit - v_37;
+                            {
+                                const /**@type {number}*/ v_38 = this.limit - this.c;
+                                // deno-lint-ignore no-unused-labels
+                                lab47: {
+                                    const /**@type {number}*/ v_39 = this.limit - this.c;
+                                    if (!(this.eq_s_b("\u015F\u00FCna"))) break lab47;
+                                    this.c = this.limit - v_39;
+                                    break lab44;
+                                }
+                                this.c = this.limit - v_38;
+                            }
+                            if (/**@type {boolean}*/(this.#I_p4 > this.c)) break lab44;
+                        }
+                        this.bra = this.c;
+                        this.slice_del();
+                        B_vowel_ending = false;
+                        break lab43;
+                    }
+                    this.c = this.limit - v_35;
+                    this.ket = this.c;
+                    if (!this.#r_I()) break lab42;
+                    const /**@type {number}*/ v_40 = this.limit - this.c;
+                    if (!(this.out_grouping_b(g_vowel, 97, 601))) break lab42;
+                    this.c = this.limit - v_40;
+                    if (!this.#r_R_one()) break lab42;
+                    this.bra = this.c;
+                    this.slice_del();
+                    B_vowel_ending = true;
+                }
+            }
+            this.c = this.limit - v_34;
+            const /**@type {number}*/ v_41 = this.limit - this.c;
+            // deno-lint-ignore no-unused-labels
+            lab48: {
                 this.ket = this.c;
-                if (!(this.eq_s_b("r"))) break lab42;
-                if (!this.#r_A()) break lab42;
-                if (!(this.eq_s_b("l"))) break lab42;
-                if (/**@type {boolean}*/(I_p2 > this.c)) break lab42;
+                if (!(this.eq_s_b("r"))) break lab48;
+                if (!this.#r_A()) break lab48;
+                if (!(this.eq_s_b("l"))) break lab48;
+                if (/**@type {boolean}*/(I_p2 > this.c)) break lab48;
                 this.bra = this.c;
                 this.slice_del();
                 B_vowel_ending = false;
             }
-            this.c = this.limit - v_37;
-            const /**@type {number}*/ v_38 = this.limit - this.c;
+            this.c = this.limit - v_41;
+            const /**@type {number}*/ v_42 = this.limit - this.c;
             // deno-lint-ignore no-unused-labels
-            lab43: {
+            lab49: {
                 this.ket = this.c;
                 // deno-lint-ignore no-unused-labels
-                lab44: {
-                    const /**@type {number}*/ v_39 = this.limit - this.c;
+                lab50: {
+                    const /**@type {number}*/ v_43 = this.limit - this.c;
                     // deno-lint-ignore no-unused-labels
-                    lab45: {
-                        if (!this.#r_A()) break lab45;
-                        break lab44;
+                    lab51: {
+                        if (!this.#r_A()) break lab51;
+                        break lab50;
                     }
-                    this.c = this.limit - v_39;
-                    if (!this.#r_I()) break lab43;
+                    this.c = this.limit - v_43;
+                    if (!this.#r_I()) break lab49;
                 }
-                const /**@type {number}*/ v_40 = this.limit - this.c;
-                if (!(this.out_grouping_b(g_vowel, 97, 601))) break lab43;
-                this.c = this.limit - v_40;
-                if (!this.#r_R_one()) break lab43;
+                const /**@type {number}*/ v_44 = this.limit - this.c;
+                if (!(this.out_grouping_b(g_vowel, 97, 601))) break lab49;
+                this.c = this.limit - v_44;
+                if (!this.#r_R_one()) break lab49;
                 this.bra = this.c;
                 this.slice_del();
                 B_vowel_ending = false;
             }
-            this.c = this.limit - v_38;
+            this.c = this.limit - v_42;
         }
-        const /**@type {number}*/ v_41 = this.limit - this.c;
+        const /**@type {number}*/ v_45 = this.limit - this.c;
         // deno-lint-ignore no-unused-labels
-        lab46: {
-            if (!B_vowel_ending) break lab46;
+        lab52: {
+            if (!B_vowel_ending) break lab52;
             this.ket = this.c;
             a = this.find_among_b(a_1);
-            if (a === 0) break lab46;
+            if (a === 0) break lab52;
             this.bra = this.c;
-            if (/**@type {boolean}*/(I_protect > this.c)) break lab46;
-            const /**@type {number}*/ v_42 = this.limit - this.c;
-            if (!this.go_out_grouping_b(g_vowel, 97, 601)) break lab46;
+            if (/**@type {boolean}*/(I_protect > this.c)) break lab52;
+            const /**@type {number}*/ v_46 = this.limit - this.c;
+            if (!this.go_out_grouping_b(g_vowel, 97, 601)) break lab52;
             this.c--;
-            if (!this.go_out_grouping_b(g_vowel, 97, 601)) break lab46;
+            if (!this.go_out_grouping_b(g_vowel, 97, 601)) break lab52;
             this.c--;
-            this.c = this.limit - v_42;
+            this.c = this.limit - v_46;
             switch (a) {
                 case 1: {
                     this.slice_from("q");
                     break;
                 }
                 case 2: {
-                    const /**@type {number}*/ v_43 = this.limit - this.c;
-                    if (!(this.in_grouping_b(g_soft_vowel, 105, 601))) break lab46;
-                    this.c = this.limit - v_43;
+                    const /**@type {number}*/ v_47 = this.limit - this.c;
+                    if (!(this.in_grouping_b(g_soft_vowel, 105, 601))) break lab52;
+                    this.c = this.limit - v_47;
                     this.slice_from("k");
                     break;
                 }
             }
         }
-        this.c = this.limit - v_41;
+        this.c = this.limit - v_45;
         this.c = this.limit_backward;
         return true;
     }

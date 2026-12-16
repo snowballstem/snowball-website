@@ -19,7 +19,8 @@ and contributed by Ismat Samadov.
 Azerbaijani is agglutinative: a noun takes a plural, a possessive and a case, in that order,
 each with a vowel that follows the last vowel before it. The stemmer takes these off a word,
 from the outside in, and leaves verbs and derivational suffixes alone. Its input is one word,
-lower-cased with <b>I</b> as <b>ı</b> and <b>İ</b> as <b>i</b>.
+lower-cased the Azerbaijani way (<b>I</b> as <b>ı</b>, <b>İ</b> as <b>i</b>) or the generic
+way (<b>I</b> as <b>i</b>, <b>İ</b> as <b>i</b> or as <b>i</b> and a combining dot above).
 </p>
 
 <p>
@@ -38,7 +39,8 @@ buffer consonant, written only after a vowel.
 </p>
 
 <p>
-At most one of each of these is removed, from the outside in:
+First a combining dot above after <b>i</b> is dropped, and an initial <b>ı</b> is read as
+<b>i</b>. Then at most one of each of these is removed, from the outside in:
 </p>
 
 <ol>
@@ -58,6 +60,16 @@ is written back (dəstəyi &rarr; dəstək, avadanlığı &rarr; avadanlıq).
 </p>
 
 <h2>Why each rule is there</h2>
+
+<p>
+<b>Generic lower-casing.</b> A system that handles many languages lower-cases them all the
+same way, and then <b>İ</b> becomes <b>i</b> and a combining dot above (or just <b>i</b>),
+and <b>I</b> becomes <b>i</b> where Azerbaijani has <b>ı</b>. Dropping the dot, and reading
+an initial <b>ı</b> as <b>i</b>, gives a capitalised word one stem however it was
+lower-cased: <i>İranda</i> is <i>iran</i> whichever way. Azerbaijani has hardly any words
+that begin with <b>ı</b> (<i>işıq</i>, <i>ildırım</i> and <i>ilıq</i> begin with
+<b>i</b>). An <b>I</b> later in a word in capitals (<i>BAKI</i>) is not handled.
+</p>
 
 <p>
 <b>Vowel harmony.</b> An ending is only taken when its vowel agrees with the last vowel before
