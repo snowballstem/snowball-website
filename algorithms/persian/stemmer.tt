@@ -213,6 +213,13 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
     prevent damage to short words.</li>
 </ul>
 
+<h2>History of functional changes to the algorithm</h2>
+
+<ul>
+<li>Snowball 3.3.0: <em>heh with yeh above</em> and <em>heh</em> followed by
+    <em>hamza above</em> are now mapped to plain <em>heh</em>.</li>
+</ul>
+
 <h2>The full algorithm in Snowball</h2>
 
 [% highlight_file('persian') %]
