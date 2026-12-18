@@ -5,6 +5,8 @@ use warnings;
 my $js_path_prefix = 'js/';
 my $coderepo_path_prefix = '../snowball/';
 
+-d $js_path_prefix or mkdir $js_path_prefix or die $!;
+
 my $jsdir;
 opendir $jsdir, "$coderepo_path_prefix/js_out" or die $!;
 while (readdir($jsdir)) {

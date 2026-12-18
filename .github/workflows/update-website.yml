@@ -41,10 +41,12 @@ jobs:
           mv snowball-data ../snowball-data
           cd ../snowball
           make -sj2
+          make -sj2 js
 
       - name: Generate
         run: |
           mkdir ../snowballstem.github.io
+          ./update-js
           ./generate
           mv dist ../snowballstem.github.io
           cd ../snowballstem.github.io
