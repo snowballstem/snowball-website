@@ -626,6 +626,14 @@ Step 4: (1) Undouble н (<B><I>n</I></B>), or, (2) if the word ends with a <FONT
 remove it and undouble н (<B><I>n</I></B>), or (3) if the word ends ь (<B><I>'</I></B>) (soft sign) remove it.
 </p>
 
+<h2>History of functional changes to the algorithm</h2>
+
+<ul>
+<li>Snowball 2.0.0 (2018-03-16): <i>ё</i> is now replaced by <i>е</i> (this was
+previously assumed to have been done as a preprocessing step).
+</li>
+</ul>
+
 <h2>The same algorithm in Snowball</h2>
 
 <div class="highlight"><pre><span class="kr">stringescapes</span><span class="w"> </span><span class="se">{}</span>
