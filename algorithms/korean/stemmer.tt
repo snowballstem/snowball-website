@@ -1,0 +1,48 @@
+[% header('Korean stemming algorithm') %]
+
+<h2>Links to resources</h2>
+
+<ul>
+[% algorithm_lis('korean', 'Korean', 'https://en.wikipedia.org/wiki/Korean_language') %]
+</ul>
+
+<h2>Why match complete words?</h2>
+
+<p>
+Korean particles attach to the preceding word.  For example, 학생이 and
+학생을 both refer to 학생 (student).  After a syllable with a final consonant,
+the subject and object particles are 이 and 을.  After an open syllable,
+they are 가 and 를, as in 학교가 and 학교를 (school).
+</p>
+
+<p>
+A final syllable that looks like a particle can also be part of the word.
+Stripping 이 from 고양이 would damage the word for cat.  Even recognizing
+the preceding noun can be misleading.  역사가 can mean a historian or
+the word 역사 (history) followed by a subject particle.  To limit false
+matches, the algorithm accepts a small set of complete combinations.
+It maps 역사를 to 역사 and 고양이가 to 고양이, and leaves 역사가 alone.
+</p>
+
+<h2>Verbs and adjectives</h2>
+
+<p>
+The algorithm maps selected inflections to forms ending in 다.  Returning
+공부하다 for 공부했다 lets a search match the dictionary form of the verb.
+It keeps the distinction between that verb and the noun 공부.  Some
+inflections change the spelling of the stem, as in 아름다웠다 and 아름답다.
+Only explicitly matched forms undergo such changes.
+</p>
+
+<p>
+The same spelling can have unrelated readings.  For example, 보고 can be a
+report or a form of 보다 (to see), and 걸었다 can be a form of either 걷다
+(to walk) or 걸다 (to hang).  The algorithm preserves 보고, 작고, 걸었다 and
+들었다 because a single word supplies too little context to choose a reading.
+</p>
+
+<p>
+Input should be a single word in NFC, with Hangul syllables composed.
+The stemmer handles a limited vocabulary.  It leaves most unseen words
+and combinations of particles unchanged.
+</p>
