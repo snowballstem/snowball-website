@@ -37,9 +37,9 @@
 
 <ul>
 <li> <a href="/demo.html#Tamil">Javascript demo</a></li>
-<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball/master/algorithms/tamil.sbl">The stemmer in Snowball</a></li>
-<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball-data/master/tamil/voc.txt">Sample Tamil vocabulary</a></li>
-<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball-data/master/tamil/output.txt">Its stemmed equivalent</a></li>
+<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball/main/algorithms/tamil.sbl">The stemmer in Snowball</a></li>
+<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball-data/main/tamil/voc.txt">Sample Tamil vocabulary</a></li>
+<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball-data/main/tamil/output.txt">Its stemmed equivalent</a></li>
 <li> <a href="https://en.wikipedia.org/wiki/Tamil_language">Tamil language</a> on Wikipedia
 </ul>
 
@@ -371,13 +371,15 @@
 <span class="w">   </span><span class="p">)</span>
 <span class="w">   </span><span class="ow">or</span>
 <span class="w">   </span><span class="ow">test</span><span class="w"> </span><span class="p">(</span>
-<span class="w">     </span><span class="o">[</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{vs_ai}</span><span class="s1">&#39;</span>
-<span class="w">     </span><span class="p">(</span>
-<span class="w">       </span><span class="p">(</span><span class="ow">not</span><span class="w"> </span><span class="kr">among</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">{ka}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{ca}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{tta}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{tha}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{pa}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{rra}</span><span class="s1">&#39;</span><span class="p">))</span>
-<span class="w">     </span><span class="ow">or</span>
-<span class="w">       </span><span class="p">(</span><span class="ow">test</span><span class="w"> </span><span class="p">(</span><span class="kr">among</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">{ka}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{ca}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{tta}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{tha}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{pa}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{rra}</span><span class="s1">&#39;</span><span class="p">)</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{pulli}</span><span class="s1">&#39;</span><span class="p">))</span>
+<span class="w">     </span><span class="o">[</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{vs_ai}</span><span class="s1">&#39;</span><span class="w"> </span><span class="o">]</span>
+<span class="w">     </span><span class="kr">among</span><span class="p">(</span>
+<span class="w">       </span><span class="s1">&#39;</span><span class="se">{ka}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{ca}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{tta}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{tha}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{pa}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{rra}</span><span class="s1">&#39;</span>
+<span class="w">         </span><span class="p">(</span><span class="ow">false</span><span class="p">)</span>
+<span class="w">       </span><span class="s1">&#39;</span><span class="se">{pulli}{ka}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{pulli}{ca}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{pulli}{tta}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{pulli}{tha}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{pulli}{pa}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{pulli}{rra}</span><span class="s1">&#39;</span>
+<span class="w">       </span><span class="s1">&#39;&#39;</span>
+<span class="w">         </span><span class="p">()</span>
 <span class="w">     </span><span class="p">)</span>
-<span class="w">     </span><span class="o">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{pulli}</span><span class="s1">&#39;</span>
+<span class="w">     </span><span class="o">&lt;-</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{pulli}</span><span class="s1">&#39;</span>
 <span class="w">   </span><span class="p">)</span>
 <span class="w">  </span><span class="p">)</span>
 <span class="w">  </span><span class="p">(</span><span class="ow">set</span><span class="w"> </span><span class="n">found_vetrumai_urupu</span><span class="p">)</span>

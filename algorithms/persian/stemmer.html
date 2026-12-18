@@ -37,9 +37,9 @@
 
 <ul>
 <li> <a href="/demo.html#Persian">Javascript demo</a></li>
-<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball/master/algorithms/persian.sbl">The stemmer in Snowball</a></li>
-<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball-data/master/persian/voc.txt">Sample Persian vocabulary</a></li>
-<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball-data/master/persian/output.txt">Its stemmed equivalent</a></li>
+<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball/main/algorithms/persian.sbl">The stemmer in Snowball</a></li>
+<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball-data/main/persian/voc.txt">Sample Persian vocabulary</a></li>
+<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball-data/main/persian/output.txt">Its stemmed equivalent</a></li>
 <li> <a href="https://en.wikipedia.org/wiki/Persian_language">Persian language</a> on Wikipedia</li>
 <li> <a href="https://airccse.org/journal/ijnlc/papers/3114ijnlc02.pdf">"HPS: A Hierarchical Persian Stemming Method", Ayshe Rashidi and Mina Zolfy Lighvan</a>
 </ul>
@@ -339,6 +339,12 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <span class="kr">stringdef</span><span class="w"> </span><span class="se">ar_alef_with_hamza_below</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{U+0625}</span><span class="s1">&#39;</span>
 <span class="kr">stringdef</span><span class="w"> </span><span class="se">ar_vav_with_hamza_above</span><span class="w">  </span><span class="s1">&#39;</span><span class="se">{U+0624}</span><span class="s1">&#39;</span>
 
+<span class="c1">// Ezafe after a silent heh may be written with ZWNJ and ye, as HEH WITH YEH</span>
+<span class="c1">// ABOVE (U+06C0), or as heh followed by the combining HAMZA ABOVE (U+0654).</span>
+<span class="c1">// This algorithm maps the last two to plain heh.</span>
+<span class="kr">stringdef</span><span class="w"> </span><span class="se">heh_with_yeh_above</span><span class="w">       </span><span class="s1">&#39;</span><span class="se">{U+06C0}</span><span class="s1">&#39;</span>
+<span class="kr">stringdef</span><span class="w"> </span><span class="se">hamza_above</span><span class="w">              </span><span class="s1">&#39;</span><span class="se">{U+0654}</span><span class="s1">&#39;</span>
+
 <span class="c1">// ============================================================================</span>
 <span class="c1">//  Declarations (routines, flags, and marks)</span>
 <span class="c1">// ============================================================================</span>
@@ -373,6 +379,8 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <span class="c1">// ============================================================================</span>
 <span class="c1">//  PHASE 1 — NORMALIZATION (forward)</span>
 <span class="c1">//  - Unify Arabic forms to Persian letters for stable downstream matching.</span>
+<span class="c1">//  - Map the ezafe forms U+06C0 and heh + U+0654 to plain heh (U+0654 is</span>
+<span class="c1">//    deleted wherever it appears).</span>
 <span class="c1">//  - Delete ZWJ (U+200D) and ASCII spaces so the token is solid.</span>
 <span class="c1">//  - ZWNJ (U+200C) is preserved here; used as prefix-stem separator in Phase 2,</span>
 <span class="c1">//    then deleted by Delete_ZWNJ after prefix stripping is complete.</span>
@@ -382,9 +390,10 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <span class="w">    </span><span class="o">[</span><span class="ow">substring</span><span class="o">]</span><span class="w"> </span><span class="kr">among</span><span class="w"> </span><span class="p">(</span>
 <span class="w">      </span><span class="s1">&#39;</span><span class="se">{ar_kaf}</span><span class="s1">&#39;</span><span class="w">                                                 </span><span class="p">(</span><span class="o">&lt;-</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{kaf}</span><span class="s1">&#39;</span><span class="p">)</span>
 <span class="w">      </span><span class="s1">&#39;</span><span class="se">{ar_ye}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{ar_ye_with_hamza_above}</span><span class="s1">&#39;</span><span class="w">                       </span><span class="p">(</span><span class="o">&lt;-</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{ye}</span><span class="s1">&#39;</span><span class="p">)</span>
-<span class="w">      </span><span class="s1">&#39;</span><span class="se">{ar_teh_marbuta}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{ar_heh}</span><span class="s1">&#39;</span><span class="w">                              </span><span class="p">(</span><span class="o">&lt;-</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{heh}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="w">      </span><span class="s1">&#39;</span><span class="se">{ar_teh_marbuta}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{ar_heh}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{heh_with_yeh_above}</span><span class="s1">&#39;</span><span class="w">       </span><span class="p">(</span><span class="o">&lt;-</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{heh}</span><span class="s1">&#39;</span><span class="p">)</span>
 <span class="w">      </span><span class="s1">&#39;</span><span class="se">{ar_alef_with_hamza_above}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{ar_alef_with_hamza_below}</span><span class="s1">&#39;</span><span class="w">  </span><span class="p">(</span><span class="o">&lt;-</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{alef}</span><span class="s1">&#39;</span><span class="p">)</span>
 <span class="w">      </span><span class="s1">&#39;</span><span class="se">{ar_vav_with_hamza_above}</span><span class="s1">&#39;</span><span class="w">                                </span><span class="p">(</span><span class="o">&lt;-</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{vav}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="w">      </span><span class="s1">&#39;</span><span class="se">{hamza_above}</span><span class="s1">&#39;</span><span class="w">                                            </span><span class="p">(</span><span class="w"> </span><span class="ow">delete</span><span class="w"> </span><span class="p">)</span>
 <span class="w">      </span><span class="s1">&#39;</span><span class="se">{zero_width_joiner}</span><span class="s1">&#39;</span><span class="w">                                      </span><span class="p">(</span><span class="w"> </span><span class="ow">delete</span><span class="w"> </span><span class="p">)</span>
 <span class="w">      </span><span class="s1">&#39;</span><span class="se">{space}</span><span class="s1">&#39;</span><span class="w">                                                  </span><span class="p">(</span><span class="w"> </span><span class="ow">delete</span><span class="w"> </span><span class="p">)</span>
 <span class="w">      </span><span class="s1">&#39;&#39;</span><span class="w">                                                         </span><span class="p">(</span><span class="w"> </span><span class="ow">next</span><span class="w"> </span><span class="p">)</span>
@@ -511,8 +520,8 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <span class="w">  </span><span class="c1">// --- Noun/Adjective step.</span>
 <span class="w">  </span><span class="kr">define</span><span class="w"> </span><span class="n">Stem_Noun_or_Adjective</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="n">Irregular_Noun</span><span class="w"> </span><span class="ow">or</span>
-<span class="w">    </span><span class="ow">setlimit</span><span class="w"> </span><span class="ow">tomark</span><span class="w"> </span><span class="n">p1</span><span class="w"> </span><span class="ow">for</span><span class="w"> </span><span class="p">(</span>
-<span class="w">      </span><span class="o">[</span><span class="ow">substring</span><span class="o">]</span><span class="w"> </span><span class="kr">among</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="p">(</span><span class="w"> </span><span class="ow">setlimit</span><span class="w"> </span><span class="ow">tomark</span><span class="w"> </span><span class="n">p1</span><span class="w"> </span><span class="ow">for</span><span class="w"> </span><span class="p">(</span><span class="o">[</span><span class="ow">substring</span><span class="o">]</span><span class="p">)</span>
+<span class="w">      </span><span class="kr">among</span><span class="w"> </span><span class="p">(</span>
 <span class="w">        </span><span class="c1">// Noun possessive suffixes</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{alef}{mim}</span><span class="s1">&#39;</span><span class="w">       </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -AM</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{alef}{shin}</span><span class="s1">&#39;</span><span class="w">      </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -ASH</span>
@@ -534,7 +543,10 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{ye}{alef}{nun}</span><span class="s1">&#39;</span><span class="w">   </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -YAN</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{gaf}{alef}{nun}</span><span class="s1">&#39;</span><span class="w">  </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -GAN</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{heh}{alef}{ye}</span><span class="s1">&#39;</span><span class="w">   </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -HAY</span>
-<span class="w">        </span><span class="s1">&#39;</span><span class="se">{alef}{nun}{ye}</span><span class="s1">&#39;</span><span class="w">   </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -ANI</span>
+<span class="w">        </span><span class="c1">// -ANI: remove only the final ye, so the next pass applies the -AN</span>
+<span class="w">        </span><span class="c1">// rule and its lexical guard: irani -&gt; iran (kept), rohani -&gt; rohan</span>
+<span class="w">        </span><span class="c1">// -&gt; roh.  Deleting all of -ANI cut inside the word: irani -&gt; ir.</span>
+<span class="w">        </span><span class="s1">&#39;</span><span class="se">{alef}{nun}{ye}</span><span class="s1">&#39;</span><span class="w">   </span><span class="p">(</span><span class="o">&lt;-</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{alef}{nun}</span><span class="s1">&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1">// -ANI</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{heh}{alef}</span><span class="s1">&#39;</span><span class="w">       </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -HA</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{alef}{te}</span><span class="s1">&#39;</span><span class="w">        </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -AT (Arabic sound plural; can also be possessive &quot;your&quot;)</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{alef}{nun}</span><span class="s1">&#39;</span><span class="w">       </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -AN (only if not lexical)</span>
@@ -543,13 +555,22 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <span class="w">        </span><span class="c1">// Other derivational noun endings (conservative set).</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{gaf}{alef}{heh}</span><span class="s1">&#39;</span><span class="w">  </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -GAH</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{be}{alef}{nun}</span><span class="s1">&#39;</span><span class="w">   </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -BAN</span>
-<span class="w">        </span><span class="s1">&#39;</span><span class="se">{gaf}{ye}</span><span class="s1">&#39;</span><span class="w">         </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -GI (abstract noun)</span>
+<span class="w">        </span><span class="s1">&#39;</span><span class="se">{gaf}{ye}</span><span class="s1">&#39;</span><span class="w"> </span><span class="p">(</span><span class="w">                </span><span class="c1">// -GI (abstract noun)</span>
+<span class="w">            </span><span class="c1">// -GI after nun or re: remove only the ye.  In farhangi, ahangi</span>
+<span class="w">            </span><span class="c1">// and bozorgi the gaf belongs to the word (farhang, ahang,</span>
+<span class="w">            </span><span class="c1">// bozorg), and deleting all of -GI would leave farhan, ahan (iron)</span>
+<span class="w">            </span><span class="c1">// and bozor.  Note that the {nun}/{re} doesn&#39;t need to be in R1.</span>
+<span class="w">            </span><span class="kr">among</span><span class="w"> </span><span class="p">(</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{nun}</span><span class="s1">&#39;</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{re}</span><span class="s1">&#39;</span><span class="w">  </span><span class="p">(</span><span class="o">&lt;-</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{gaf}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="w">              </span><span class="s1">&#39;&#39;</span><span class="w">              </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{ye}{te}</span><span class="s1">&#39;</span><span class="w">          </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -YAT</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{ye}{ye}</span><span class="s1">&#39;</span><span class="w">          </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -YY (double Y; also adj. relative -Y)</span>
 
 <span class="w">        </span><span class="c1">// Adjective: comparative/superlative (HPS).</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{te}{re}{ye}{nun}</span><span class="s1">&#39;</span><span class="w"> </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -TARIN</span>
-<span class="w">        </span><span class="s1">&#39;</span><span class="se">{te}{re}</span><span class="s1">&#39;</span><span class="w">          </span><span class="p">(</span><span class="ow">not</span><span class="w"> </span><span class="ow">atlimit</span><span class="w"> </span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -TAR</span>
+<span class="w">        </span><span class="s1">&#39;</span><span class="se">{te}{re}</span><span class="s1">&#39;</span><span class="w">          </span><span class="p">(</span><span class="o">$</span><span class="p">(</span><span class="nb">cursor</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">p1</span><span class="p">)</span><span class="w"> </span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -TAR</span>
 
 <span class="w">        </span><span class="c1">// Adjective derivational endings (HPS list + common variants).</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{alef}{nun}{heh}</span><span class="s1">&#39;</span><span class="w">  </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span><span class="w"> </span><span class="c1">// -ANE</span>
@@ -564,8 +585,8 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <span class="w">  </span><span class="c1">// --- Verb step.</span>
 <span class="w">  </span><span class="kr">define</span><span class="w"> </span><span class="n">Stem_Verb</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="p">(</span>
-<span class="w">      </span><span class="c1">// Participle + person/aux clitic tails</span>
 <span class="w">      </span><span class="o">[</span><span class="ow">substring</span><span class="o">]</span><span class="w"> </span><span class="kr">among</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="c1">// Participle + person/aux clitic tails</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{alef}{ye}{dal}</span><span class="s1">&#39;</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{alef}{ye}{mim}</span><span class="s1">&#39;</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{alef}{nun}{dal}</span><span class="s1">&#39;</span>
@@ -575,24 +596,13 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{ye}{dal}</span><span class="s1">&#39;</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{ye}{mim}</span><span class="s1">&#39;</span>
 <span class="w">            </span><span class="p">(</span><span class="n">R1</span><span class="w"> </span><span class="ow">delete</span><span class="p">)</span>
-<span class="w">      </span><span class="p">)</span>
-<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="p">(</span>
-<span class="w">      </span><span class="o">[</span><span class="ow">substring</span><span class="o">]</span><span class="w"> </span><span class="kr">among</span><span class="w"> </span><span class="p">(</span>
-<span class="w">        </span><span class="c1">// Generic person and singular/plural endings — only when a verb cue is active</span>
-<span class="w">        </span><span class="s1">&#39;</span><span class="se">{alef}{nun}{dal}</span><span class="s1">&#39;</span><span class="w">  </span><span class="c1">// -AND</span>
-<span class="w">        </span><span class="s1">&#39;</span><span class="se">{ye}{dal}</span><span class="s1">&#39;</span><span class="w">         </span><span class="c1">// -ID</span>
-<span class="w">        </span><span class="s1">&#39;</span><span class="se">{ye}{mim}</span><span class="s1">&#39;</span><span class="w">         </span><span class="c1">// -IM</span>
-<span class="w">        </span><span class="s1">&#39;</span><span class="se">{alef}{mim}</span><span class="s1">&#39;</span><span class="w">       </span><span class="c1">// -AM</span>
-<span class="w">        </span><span class="s1">&#39;</span><span class="se">{dal}</span><span class="s1">&#39;</span><span class="w">             </span><span class="c1">// -D</span>
-<span class="w">        </span><span class="s1">&#39;</span><span class="se">{mim}</span><span class="s1">&#39;</span><span class="w">             </span><span class="c1">// -M</span>
-<span class="w">            </span><span class="p">(</span><span class="w"> </span><span class="n">remove_verb_person_endings</span><span class="w"> </span><span class="n">R1</span><span class="w"> </span><span class="ow">delete</span><span class="w"> </span><span class="p">)</span>
 
 <span class="w">        </span><span class="c1">// Specific past-3sg stem fixes</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{re}{fe}{te}{mim}</span><span class="s1">&#39;</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{re}{fe}{te}{ye}</span><span class="s1">&#39;</span>
-<span class="w">        </span><span class="s1">&#39;</span><span class="se">{re}{fe}{te}{ye}{mim}</span><span class="s1">&#39;</span>
-<span class="w">        </span><span class="s1">&#39;</span><span class="se">{re}{fe}{te}{ye}{dal}</span><span class="s1">&#39;</span>
-<span class="w">        </span><span class="s1">&#39;</span><span class="se">{re}{fe}{te}{alef}{nun}{dal}</span><span class="s1">&#39;</span>
+<span class="w">        </span><span class="c1">// These two are handled above, with the result we want.</span>
+<span class="w">        </span><span class="c1">// &#39;{re}{fe}{te}{ye}{mim}&#39;</span>
+<span class="w">        </span><span class="c1">// &#39;{re}{fe}{te}{ye}{dal}&#39;</span>
 <span class="w">            </span><span class="p">(</span><span class="o">&lt;-</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{re}{fe}{te}</span><span class="s1">&#39;</span><span class="p">)</span>
 
 <span class="w">        </span><span class="c1">// Mood/tense markers (HPS).</span>
@@ -603,6 +613,18 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <span class="w">            </span><span class="p">(</span><span class="ow">not</span><span class="w"> </span><span class="ow">atlimit</span><span class="w"> </span><span class="o">&lt;-</span><span class="s1">&#39;</span><span class="se">{dal}</span><span class="s1">&#39;</span><span class="w"> </span><span class="ow">set</span><span class="w"> </span><span class="n">remove_verb_person_endings</span><span class="p">)</span>
 <span class="w">        </span><span class="s1">&#39;</span><span class="se">{te}{heh}</span><span class="s1">&#39;</span><span class="w">         </span><span class="c1">// past part. -teh</span>
 <span class="w">            </span><span class="p">(</span><span class="ow">not</span><span class="w"> </span><span class="ow">atlimit</span><span class="w"> </span><span class="o">&lt;-</span><span class="s1">&#39;</span><span class="se">{te}</span><span class="s1">&#39;</span><span class="w">  </span><span class="ow">set</span><span class="w"> </span><span class="n">remove_verb_person_endings</span><span class="p">)</span>
+<span class="w">      </span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="p">(</span>
+<span class="w">      </span><span class="n">remove_verb_person_endings</span>
+<span class="w">      </span><span class="o">[</span><span class="ow">substring</span><span class="o">]</span><span class="w"> </span><span class="kr">among</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="c1">// Generic person and singular/plural endings — only when a verb cue is active</span>
+<span class="w">        </span><span class="s1">&#39;</span><span class="se">{alef}{nun}{dal}</span><span class="s1">&#39;</span><span class="w">  </span><span class="c1">// -AND</span>
+<span class="w">        </span><span class="s1">&#39;</span><span class="se">{ye}{dal}</span><span class="s1">&#39;</span><span class="w">         </span><span class="c1">// -ID</span>
+<span class="w">        </span><span class="s1">&#39;</span><span class="se">{ye}{mim}</span><span class="s1">&#39;</span><span class="w">         </span><span class="c1">// -IM</span>
+<span class="w">        </span><span class="s1">&#39;</span><span class="se">{alef}{mim}</span><span class="s1">&#39;</span><span class="w">       </span><span class="c1">// -AM</span>
+<span class="w">        </span><span class="s1">&#39;</span><span class="se">{dal}</span><span class="s1">&#39;</span><span class="w">             </span><span class="c1">// -D</span>
+<span class="w">        </span><span class="s1">&#39;</span><span class="se">{mim}</span><span class="s1">&#39;</span><span class="w">             </span><span class="c1">// -M</span>
+<span class="w">            </span><span class="p">(</span><span class="w"> </span><span class="n">R1</span><span class="w"> </span><span class="ow">delete</span><span class="w"> </span><span class="p">)</span>
 <span class="w">      </span><span class="p">)</span>
 <span class="w">    </span><span class="p">)</span>
 <span class="w">  </span><span class="p">)</span>

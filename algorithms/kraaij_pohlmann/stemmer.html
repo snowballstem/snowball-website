@@ -37,9 +37,9 @@
 
 <ul>
 <li> <a href="/demo.html#Dutch">Javascript demo</a></li>
-<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball/master/algorithms/dutch.sbl">The stemmer in Snowball</a></li>
-<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball-data/master/dutch/voc.txt">Sample  vocabulary</a></li>
-<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball-data/master/dutch/output.txt">Its stemmed equivalent</a></li>
+<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball/main/algorithms/dutch.sbl">The stemmer in Snowball</a></li>
+<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball-data/main/dutch/voc.txt">Sample  vocabulary</a></li>
+<li> <a href="https://raw.githubusercontent.com/snowballstem/snowball-data/main/dutch/output.txt">Its stemmed equivalent</a></li>
 <li> <a href="stop.txt"> stop word list (UTF-8 encoding)</a>
 <li> <a href="https://en.wikipedia.org/wiki/Dutch_language"> language</a> on Wikipedia</li>
 <li> <a href="https://liacs.leidenuniv.nl/~kraaijw/papers/kraaij94porters.pdf">Wessel Kraaij and Renée Pohlmann. Porter's Stemming Algorithm for Dutch</a>
@@ -499,23 +499,23 @@ Here then is the Snowball equivalent of the Kraaij-Pohlmann algorithm.
 
 <span class="w">    </span><span class="kr">define</span><span class="w"> </span><span class="n">Step_4</span><span class="w"> </span><span class="kr">as</span>
 <span class="w">    </span><span class="p">(</span>
-<span class="w">        </span><span class="p">(</span><span class="w">   </span><span class="o">[</span><span class="ow">substring</span><span class="o">]</span><span class="w"> </span><span class="kr">among</span><span class="w"> </span><span class="p">(</span>
-<span class="w">                </span><span class="s1">&#39;ioneel&#39;</span><span class="w">  </span><span class="p">(</span><span class="n">R1</span><span class="w"> </span><span class="o">&lt;-</span><span class="s1">&#39;ie&#39;</span><span class="p">)</span>
-<span class="w">                </span><span class="s1">&#39;atief&#39;</span><span class="w">   </span><span class="p">(</span><span class="n">R1</span><span class="w"> </span><span class="o">&lt;-</span><span class="s1">&#39;eer&#39;</span><span class="p">)</span>
-<span class="w">                </span><span class="s1">&#39;baar&#39;</span><span class="w">    </span><span class="p">(</span><span class="n">R1</span><span class="w"> </span><span class="ow">delete</span><span class="p">)</span>
-<span class="w">                </span><span class="s1">&#39;naar&#39;</span><span class="w">    </span><span class="p">(</span><span class="n">R1</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">&lt;-</span><span class="s1">&#39;n&#39;</span><span class="p">)</span>
-<span class="w">                </span><span class="s1">&#39;laar&#39;</span><span class="w">    </span><span class="p">(</span><span class="n">R1</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">&lt;-</span><span class="s1">&#39;l&#39;</span><span class="p">)</span>
-<span class="w">                </span><span class="s1">&#39;raar&#39;</span><span class="w">    </span><span class="p">(</span><span class="n">R1</span><span class="w"> </span><span class="n">V</span><span class="w"> </span><span class="o">&lt;-</span><span class="s1">&#39;r&#39;</span><span class="p">)</span>
-<span class="w">                </span><span class="s1">&#39;tant&#39;</span><span class="w">    </span><span class="p">(</span><span class="n">R1</span><span class="w"> </span><span class="o">&lt;-</span><span class="s1">&#39;teer&#39;</span><span class="p">)</span>
+<span class="w">        </span><span class="p">(</span><span class="w">   </span><span class="ow">setlimit</span><span class="w"> </span><span class="ow">tomark</span><span class="w"> </span><span class="n">p1</span><span class="w"> </span><span class="ow">for</span><span class="w"> </span><span class="p">(</span><span class="o">[</span><span class="ow">substring</span><span class="o">]</span><span class="p">)</span><span class="w"> </span><span class="kr">among</span><span class="w"> </span><span class="p">(</span>
+<span class="w">                </span><span class="s1">&#39;ioneel&#39;</span><span class="w">  </span><span class="p">(</span><span class="o">&lt;-</span><span class="s1">&#39;ie&#39;</span><span class="p">)</span>
+<span class="w">                </span><span class="s1">&#39;atief&#39;</span><span class="w">   </span><span class="p">(</span><span class="o">&lt;-</span><span class="s1">&#39;eer&#39;</span><span class="p">)</span>
+<span class="w">                </span><span class="s1">&#39;baar&#39;</span><span class="w">    </span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span>
+<span class="w">                </span><span class="s1">&#39;naar&#39;</span><span class="w">    </span><span class="p">(</span><span class="n">V</span><span class="w"> </span><span class="o">&lt;-</span><span class="s1">&#39;n&#39;</span><span class="p">)</span>
+<span class="w">                </span><span class="s1">&#39;laar&#39;</span><span class="w">    </span><span class="p">(</span><span class="n">V</span><span class="w"> </span><span class="o">&lt;-</span><span class="s1">&#39;l&#39;</span><span class="p">)</span>
+<span class="w">                </span><span class="s1">&#39;raar&#39;</span><span class="w">    </span><span class="p">(</span><span class="n">V</span><span class="w"> </span><span class="o">&lt;-</span><span class="s1">&#39;r&#39;</span><span class="p">)</span>
+<span class="w">                </span><span class="s1">&#39;tant&#39;</span><span class="w">    </span><span class="p">(</span><span class="o">&lt;-</span><span class="s1">&#39;teer&#39;</span><span class="p">)</span>
 <span class="w">                </span><span class="s1">&#39;lijker&#39;</span>
-<span class="w">                </span><span class="s1">&#39;lijkst&#39;</span><span class="w">  </span><span class="p">(</span><span class="n">R1</span><span class="w"> </span><span class="o">&lt;-</span><span class="s1">&#39;lijk&#39;</span><span class="p">)</span>
+<span class="w">                </span><span class="s1">&#39;lijkst&#39;</span><span class="w">  </span><span class="p">(</span><span class="o">&lt;-</span><span class="s1">&#39;lijk&#39;</span><span class="p">)</span>
 <span class="w">                </span><span class="s1">&#39;achtig&#39;</span>
 <span class="w">                </span><span class="s1">&#39;achtiger&#39;</span>
-<span class="w">                </span><span class="s1">&#39;achtigst&#39;</span><span class="p">(</span><span class="n">R1</span><span class="w"> </span><span class="ow">delete</span><span class="p">)</span>
+<span class="w">                </span><span class="s1">&#39;achtigst&#39;</span><span class="p">(</span><span class="ow">delete</span><span class="p">)</span>
 <span class="w">                </span><span class="s1">&#39;eriger&#39;</span>
 <span class="w">                </span><span class="s1">&#39;erigst&#39;</span>
 <span class="w">                </span><span class="s1">&#39;erig&#39;</span>
-<span class="w">                </span><span class="s1">&#39;end&#39;</span><span class="w">     </span><span class="p">(</span><span class="n">R1</span><span class="w"> </span><span class="n">C</span><span class="w"> </span><span class="ow">delete</span><span class="w"> </span><span class="n">lengthen_V</span><span class="p">)</span>
+<span class="w">                </span><span class="s1">&#39;end&#39;</span><span class="w">     </span><span class="p">(</span><span class="n">C</span><span class="w"> </span><span class="ow">delete</span><span class="w"> </span><span class="n">lengthen_V</span><span class="p">)</span>
 <span class="w">            </span><span class="p">)</span>
 <span class="w">        </span><span class="p">)</span>
 <span class="w">        </span><span class="ow">or</span>
@@ -658,8 +658,6 @@ Here then is the Snowball equivalent of the Kraaij-Pohlmann algorithm.
 <span class="w">    </span><span class="ow">do</span><span class="w"> </span><span class="p">(</span><span class="n">Lose_infix</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">measure</span><span class="p">)</span>
 <span class="w">    </span><span class="ow">backwards</span><span class="w"> </span><span class="p">(</span>
 <span class="w">            </span><span class="ow">do</span><span class="w"> </span><span class="p">(</span><span class="n">GE_removed</span><span class="w"> </span><span class="ow">set</span><span class="w"> </span><span class="n">stemmed</span><span class="w"> </span><span class="n">Step_1c</span><span class="p">)</span>
-<span class="w">        </span><span class="p">)</span>
-<span class="w">    </span><span class="ow">backwards</span><span class="w"> </span><span class="p">(</span>
 <span class="w">            </span><span class="ow">do</span><span class="w"> </span><span class="p">(</span><span class="n">Step_7</span><span class="w"> </span><span class="ow">set</span><span class="w"> </span><span class="n">stemmed</span><span class="w"> </span><span class="p">)</span>
 <span class="w">            </span><span class="ow">do</span><span class="w"> </span><span class="p">(</span><span class="n">stemmed</span><span class="w"> </span><span class="n">Step_6</span><span class="p">)</span>
 <span class="w">        </span><span class="p">)</span>
