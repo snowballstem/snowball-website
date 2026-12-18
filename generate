@@ -95,14 +95,14 @@ $$vars{highlight_inline} = sub {
 $$vars{highlight_file} = sub {
     my $file = shift;
     if ($file =~ /\.\w+$/) {
+	# Non-Snowball sources, e.g.:
+	# highlight_file('porter_recast_as_lovins_generator.c')
 	return scalar(`pygmentize -fhtml \Qcode/$file\E`);
     }
-    my $source = "$code_path_prefix$file$code_path_suffix";
-    my $corerepo_source = "$coderepo_path_prefix$file$code_path_suffix";
-    if (-e $corerepo_source) {
-	if (compare($corerepo_source, $source) != 0) {
-	    print STDERR "warning: $source and $corerepo_source differ\n";
-	}
+    my $source = "$coderepo_path_prefix$file$code_path_suffix";
+    if (! -e $source) {
+	# For e.g. porter_recast_as_lovins.sbl
+	$source = "$code_path_prefix$file$code_path_suffix";
     }
     return scalar(`python3 highlight_snowball.py < \Q$source\E`);
 };
