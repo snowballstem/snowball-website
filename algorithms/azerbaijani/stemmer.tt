@@ -59,6 +59,13 @@ and then a <b>k</b> or <b>q</b> that became <b>y</b> or <b>ğ</b> before a vowel
 is written back (dəstəyi &rarr; dəstək, avadanlığı &rarr; avadanlıq).
 </p>
 
+<p>
+Modern Azerbaijani doesn't use apostrophes, so the stemmer doesn't explicitly
+handle them.  Older Azerbaijani texts use an apostrophe in some words of Arabic
+origin (e.g. <i>mə'lum</i>, <i>bə'zi</i>) - the stemmer will treat the
+apostrophe in these as a non-vowel character.
+</p>
+
 <h2>Why each rule is there</h2>
 
 <p>
