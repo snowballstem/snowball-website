@@ -14,10 +14,15 @@
  | generic lower-casing turns İ into i followed by U+0307 (combining dot
  | above), which needs removing for a word like İndi to match indi.
 
+ | A few function words are omitted because, in a sample from the dump, a
+ | tenth or more of their occurrences were another word, or a name once
+ | lower-cased.  They are left below as comments, with the reason.  Rarer
+ | clashes are noted against the word.
+
  | The apostrophe (') is not used in any of these words.
 
 və             | and
-ilə            | with; and
+ilə            | with; and; also the dative of il "year", as in 1990-cı ilə qədər
 bu             | this
 bir            | one, a
 də             | too, also (after e, ə, i, ö, ü)
@@ -101,9 +106,9 @@ buna           | to this
 altında        | under
 olunmuş        | (been) done
 vasitəsilə     | by means of
-az             | little, few, less
+az             | little, few, less; also AZ, as in postcodes
 deyil          | is not
-artıq          | already; more
+artıq          | already; more; also "surplus, excess"
 olmuş          | been
 ancaq          | but; only
 edilməsi       | its being done
@@ -128,7 +133,7 @@ edə            | doing (edə bilər: can do)
 xüsusilə       | especially
 çünki          | because
 bunun          | of this
-doğru          | towards
+ | doğru          | towards. Omitted because it is also an adjective, "right, correct, true"
 özünü          | himself, herself, itself (object)
 sonradan       | later
 olmayan        | not being, which is not
@@ -182,7 +187,7 @@ yaxud          | or
 indi           | now
 necə           | how
 bəri           | since
-boyu           | along, throughout
+ | boyu           | along, throughout. Omitted because it is also "its height, its length" (boy + -u)
 əvvəllər       | formerly
 qarşısında     | in front of
 özünə          | to himself, herself, itself
@@ -228,7 +233,7 @@ təkcə          | only
 etdikdən       | after doing
 bəziləri       | some of them
 mənim          | my
-kim            | who
+ | kim            | who. Omitted because it is also the surname Kim (Kim Çen In)
 vardı          | there was
 bunlardan      | from these
 etmişlər       | they have done
@@ -295,7 +300,7 @@ bizə           | to us
 mənə           | to me
 digəri         | the other
 hansısa        | some (one or other)
-istər          | whether (istər ... istərsə də: whether ... or)
+istər          | whether (istər ... istərsə də: whether ... or); also "wants"
 bəlkə          | perhaps
 olmaz          | may not; will not be
 sanki          | as if
@@ -307,7 +312,7 @@ halbuki        | whereas
 hamı           | everybody
 deməli         | so, therefore
 sənin          | thy
-qabaq          | before
+ | qabaq          | before. Omitted because it is also "front" and "pumpkin, squash"
 niyə           | why
 sizin          | your
 istərsə        | or (istər ... istərsə də)
@@ -336,7 +341,7 @@ kimə           | to whom
 lap            | quite, very
 bəs            | then, but what about
 sizi           | you (object)
-hara           | where (to)
+ | hara           | where (to). Omitted because it is also a name (Hara, O'Hara)
 birisi         | someone
 nəyə           | to what
 doğrudan       | really, indeed
@@ -355,18 +360,18 @@ səndən         | from thee
 nədən          | from what; why
 nəsə           | something
 savayı         | except
-sözsüz         | certainly
+ | sözsüz         | certainly. Omitted because it is also an adjective, "wordless, without lyrics; unquestioning"
 hərçənd        | although
 axı            | after all
 hə             | yes
 özlərindən     | from themselves
-xeyr           | no
+ | xeyr           | no. Omitted because it is also a name (Əbül-Xeyr, Xeyr bəy)
 haradan        | from where
 bizdən         | from us
 özüm           | myself
 hansının       | of which
 özümü          | myself (object)
-təkin          | like
+ | təkin          | like. Omitted because it is mostly the Turkic title and name Təkin (Alp Təkin)
 hamısına       | to all of it, all of them
 başqası        | another
 bizdə          | at us
@@ -375,20 +380,20 @@ sizdən         | from you
 özün           | thyself
 bunlarda       | in these
 mənimlə        | with me
-kaş            | if only
+ | kaş            | if only. Omitted because it is also a place name (Kaş, in Turkey)
 görəsən        | I wonder
 özlərində      | in themselves
 məndə          | at me
 səninlə        | with thee
 məncə          | in my opinion
 sizinlə        | with you
-barı           | at least
+ | barı           | at least. Omitted because it is also "fence, wall", and bar "bar (pub); fruit, crop" + -ı
 bizimlə        | with us
 hansılar       | which (plural)
 təki           | like
 özümə          | to myself
 özümüz         | ourselves
-filan          | such-and-such
+ | filan          | such-and-such. Omitted because it is also a name (Filan, the land of the Filanshahs)
 kimdən         | from whom
 kimlər         | who (plural)
 haradasa       | somewhere
