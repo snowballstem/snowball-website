@@ -161,8 +161,15 @@ clitics. The principal noun rules are:
 <ul>
 <li>Irregular rewrites (<em>akhbar</em> &rarr; <em>khabar</em>, <em>asatid</em> &rarr; <em>ostad</em>).</li>
 <li>Possessive clitics: <em>-am</em>, <em>-at</em>, <em>-ash</em> (guarded against lexical stems).</li>
-<li>Plural suffixes: <em>-yan</em>, <em>-gan</em>, <em>-hay</em>, <em>-ani</em>, <em>-ha</em>, <em>-at</em>, <em>-an</em>, <em>-in</em> (guarded against lexical stems &mdash; see below).</li>
-<li>Derivational endings: <em>-gah</em>, <em>-ban</em>, <em>-gi</em>, <em>-yat</em>, <em>-yy</em>.</li>
+<li>Plural suffixes: <em>-yan</em>, <em>-gan</em>, <em>-hay</em>, <em>-ani</em>, <em>-ha</em>, <em>-at</em>, <em>-an</em>, <em>-in</em> (guarded against lexical stems &mdash; see below).
+    For <em>-ani</em>, only the final <em>ye</em> is removed so the next pass applies
+    the <em>-an</em> rule and its lexical guard (e.g. <em>irani</em> &rarr; <em>iran</em>,
+    while <em>rohani</em> &rarr; <em>rohan</em> &rarr; <em>roh</em>).</li>
+<li>Derivational endings: <em>-gah</em>, <em>-ban</em>, <em>-gi</em>, <em>-yat</em>, <em>-yy</em>.
+    For <em>-gi</em> preceded by <em>nun</em> or <em>re</em> (which need not be in R1),
+    only the final <em>ye</em> is removed so the root <em>gaf</em> is kept
+    (e.g. <em>farhangi</em> &rarr; <em>farhang</em>, <em>ahangi</em> &rarr; <em>ahang</em>,
+    <em>bozorgi</em> &rarr; <em>bozorg</em>).</li>
 </ul>
 
 <p>
@@ -253,6 +260,9 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <h2>History of functional changes to the algorithm</h2>
 
 <ul>
+<li>Snowball 3.3.0: <em>-ani</em> now removes only the final <em>ye</em>
+    (leaving <em>-an</em> for the next pass), and <em>-gi</em> preceded by
+    <em>nun</em> or <em>re</em> now removes only the final <em>ye</em>.</li>
 <li>Snowball 3.3.0: <em>heh with yeh above</em> and <em>heh</em> followed by
     <em>hamza above</em> are now mapped to plain <em>heh</em>.</li>
 </ul>
