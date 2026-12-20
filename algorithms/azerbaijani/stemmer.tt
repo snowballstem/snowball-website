@@ -39,8 +39,9 @@ buffer consonant, written only after a vowel.
 </p>
 
 <p>
-First a combining dot above after <b>i</b> is dropped, and an initial <b>ı</b> is read as
-<b>i</b>. Then at most one of each of these is removed, from the outside in:
+First an initial <b>ı</b> is read as <b>i</b>, and then every combining dot above after an
+<b>i</b> is dropped, including one after an initial <b>ı</b>. Then at most one of each of these
+is removed, from the outside in:
 </p>
 
 <ol>
