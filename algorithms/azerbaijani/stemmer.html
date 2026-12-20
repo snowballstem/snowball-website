@@ -169,8 +169,9 @@ buffer consonant, written only after a vowel.
 </p>
 
 <p>
-First a combining dot above after <b>i</b> is dropped, and an initial <b>ı</b> is read as
-<b>i</b>. Then at most one of each of these is removed, from the outside in:
+First an initial <b>ı</b> is read as <b>i</b>, and then every combining dot above after an
+<b>i</b> is dropped, including one after an initial <b>ı</b>. Then at most one of each of these
+is removed, from the outside in:
 </p>
 
 <ol>
@@ -383,14 +384,16 @@ left alone: folding ə, ı, ö and ü away loses the vowel harmony the rules dep
 <span class="w">  </span><span class="o">$</span><span class="n">p2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">limit</span>
 <span class="w">  </span><span class="o">$</span><span class="n">p4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">limit</span>
 <span class="w">  </span><span class="o">$</span><span class="n">p5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">limit</span>
-<span class="w">  </span><span class="ow">do</span><span class="w"> </span><span class="p">(</span><span class="ow">hop</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="ow">setmark</span><span class="w"> </span><span class="n">p2</span><span class="p">)</span>
-<span class="w">  </span><span class="ow">do</span><span class="w"> </span><span class="p">(</span><span class="ow">hop</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="ow">setmark</span><span class="w"> </span><span class="n">p4</span><span class="p">)</span>
-<span class="w">  </span><span class="ow">do</span><span class="w"> </span><span class="p">(</span><span class="ow">hop</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="ow">setmark</span><span class="w"> </span><span class="n">p5</span><span class="p">)</span>
+<span class="w">  </span><span class="ow">do</span><span class="w"> </span><span class="p">(</span><span class="ow">hop</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="ow">setmark</span><span class="w"> </span><span class="n">p2</span><span class="w"> </span><span class="ow">hop</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="ow">setmark</span><span class="w"> </span><span class="n">p4</span><span class="w"> </span><span class="ow">hop</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="ow">setmark</span><span class="w"> </span><span class="n">p5</span><span class="p">)</span>
 <span class="w">  </span><span class="o">$</span><span class="n">protect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
-<span class="w">  </span><span class="ow">do</span><span class="w"> </span><span class="n">protected_stem</span>
-<span class="w">  </span><span class="ow">do</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="o">$</span><span class="n">p2</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">protect</span><span class="w"> </span><span class="o">$</span><span class="n">p2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">protect</span><span class="w"> </span><span class="p">)</span>
-<span class="w">  </span><span class="ow">do</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="o">$</span><span class="n">p4</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">protect</span><span class="w"> </span><span class="o">$</span><span class="n">p4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">protect</span><span class="w"> </span><span class="p">)</span>
-<span class="w">  </span><span class="ow">do</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="o">$</span><span class="n">p5</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">protect</span><span class="w"> </span><span class="o">$</span><span class="n">p5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">protect</span><span class="w"> </span><span class="p">)</span>
+<span class="w">  </span><span class="ow">do</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">protected_stem</span>
+<span class="w">    </span><span class="ow">setmark</span><span class="w"> </span><span class="n">protect</span>
+<span class="w">    </span><span class="c1">// If p2 &lt; p4 and p4 &lt; p5, so p4 can only be &lt; protect if p2 is, etc.</span>
+<span class="w">    </span><span class="o">$</span><span class="n">p2</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">protect</span><span class="w"> </span><span class="o">$</span><span class="n">p2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">protect</span>
+<span class="w">    </span><span class="o">$</span><span class="n">p4</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">protect</span><span class="w"> </span><span class="o">$</span><span class="n">p4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">protect</span>
+<span class="w">    </span><span class="o">$</span><span class="n">p5</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">protect</span><span class="w"> </span><span class="o">$</span><span class="n">p5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">protect</span>
+<span class="w">  </span><span class="p">)</span>
 <span class="p">)</span>
 
 <span class="c1">// Words whose own last letters read as an ending. No ending is taken from inside them, so</span>
@@ -400,7 +403,6 @@ left alone: folding ə, ı, ö and ü away loses the vowel harmony the rules dep
 <span class="w">    </span><span class="s1">&#39;qaraba</span><span class="se">{g~}</span><span class="s1">&#39;</span>
 <span class="w">    </span><span class="s1">&#39;t</span><span class="se">{u&quot;}</span><span class="s1">rkiy</span><span class="se">{schwa}</span><span class="s1">&#39;</span>
 <span class="w">  </span><span class="p">)</span>
-<span class="w">  </span><span class="ow">setmark</span><span class="w"> </span><span class="n">protect</span>
 <span class="p">)</span>
 
 <span class="kr">backwardmode</span><span class="w"> </span><span class="p">(</span>
