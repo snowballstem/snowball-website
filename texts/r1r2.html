@@ -7,7 +7,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
     <link rel="icon" href="/favicon.ico">
-    <title>Defining R1 and R2 - Snowball</title>
+    <title>Defining regions - Snowball</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
     <link href="/styles.css" rel="stylesheet">
   </head>
@@ -30,29 +30,108 @@
           
         </div>
         <div class="col-lg-10">
-          <h1>Defining R1 and R2</h1>
+          <h1>Defining regions</h1>
 
+
+<p>
+If a stemmer is allowed to remove any suffix it finds unconditionally that will
+lead to overstemming, so some restrictions are needed.  The appropriate
+restrictions vary by language, but also different suffixes may be safe to
+remove under different conditions.
+</p>
+
+<p>
+The original Porter stemmer for English introduced the idea of establishing
+"regions" which a suffix must be fully within to be a candidate for removal.
+It defined these in terms of counting alternating spans of vowels and
+consonants from the start of the word to approximate syllables.
+</p>
+
+<p>
+We've found the alternating spans approach also works for some other languages,
+and the essential idea of limiting stemming in terms of counting syllables
+works very widely.  It's generally more effective than setting minimum lengths
+in characters for the resultant stem.
+</p>
+
+<p>
+R1 and R2 are regions based on syllables (roughly speaking, starting one and
+two syllables into the word).  Some stemmers also use RV, which has a more
+varied definition.
+</p>
+
+<h2>R1 and R2</h2>
 
 <p>
 Most of the stemmers make use of at least one of the region definitions <I>R</I>1 and
-<I>R</I>2. They are defined as follows:
+<I>R</I>2. They are usually defined as follows:
 </p>
 
-<p>
-<I>R</I>1 is the region after the first non-vowel following a vowel, or is the null
-region at the end of the word if there is no such non-vowel.
-</p>
+<ul>
+<li> <I>R</I>1 is the region after the first non-vowel following a vowel, or is the null
+region at the end of the word if there is no such non-vowel.</li>
+
+<li> <I>R</I>2 is the region after the first non-vowel following a vowel in <I>R</I>1, or is
+the null region at the end of the word if there is no such non-vowel.</li>
+</ul>
+
 
 <p>
-<I>R</I>2 is the region after the first non-vowel following a vowel in <I>R</I>1, or is
-the null region at the end of the word if there is no such non-vowel.
+There are some variations in these definitions, for example:
 </p>
+<ul>
+<li> Some stemmers require that there are at least 3 characters before the
+start of R1 (e.g. Czech, Danish, Dutch (Porter), German, Norwegian, Swedish).
+
+<li> Some languages apply a suffix to an acronym, separating it with an apostrophe,
+so we set R1 after an apostrophe to handle this - e.g. Danish and Norwegian,
+for <i>pc'en</i>, <i>ep'en</i>, etc.  Estonian has a similar rule.
+
+<li> Some stemmers have a list of exceptional cases which override where R1 is
+set (and if R2 is used, it's often set starting from this R1).  For example,
+English has a list which includes <i>commun</i> to avoid conflating
+<i>communication</i>, <i>communism</i> and <i>community</i>.
+
+<li> Lithuanian sets R1 in the usual way, except that it first skips an initial
+<i>a</i> if the word is more than 6 letters long (<i>aliejus</i>).
+</ul>
+
+<p>
+A few stemmers use more significantly different definitions, for example:
+</p>
+<ul>
+<li> Hungarian: If the word starts with a vowel, R1 starts after the first consonant; otherwise R1 starts after the first vowel.
+<li> Persian: R1 starts 3 characters into the string (the Arabic alphabet only has
+letters for consonants, with vowels optionally recorded
+<li> Serbian: If the word starts with a vowel, R1 starts after the first
+consonant; otherwise R1 starts after the first vowel.  This is like Hungarian,
+but there is an additional special case if the word contains the letter
+<i>r</i> (which is sometimes used for syllabification).
+<li> Yiddish: Various prefixes are skipped, and then R1 starts 3 consonants or
+before the first non-vowel after a vowel, but also at least 3 letters after the last
+prefix.
+</ul>
 
 <p>
 The definition of <I>vowel</I> varies from language to language. In French, for
 example, <B><I>&eacute;</I></B> is a vowel, and in Italian <B><I>i</I></B> between two other vowels is not a
-vowel. The class of letters that constitute vowels is made clear in each stemmer.
+vowel. The class of letters that constitute vowels is made clear in each stemmer. For a few stemmers, some
+letters can be a vowel or consonant depending on context (typically the letters which appear before and/or
+after):
 </p>
+
+<ul>
+<li> The most common example is that <i>y</i> can be a consonant or a vowel in
+several languages e.g. Dutch (Porter), English, French, German.
+<li> Some other letters can also be treated as a vowel or consonant- e.g.
+  <i>i</i> in Dutch (Porter); <i>u</i> and <i>i</i> in French; <i>u</i> in
+  German.
+<li> In Dutch (Kraaij-Pohlmann), the digraph <i>ij</i> is treated as a vowel.
+<li> In Czech, an <b>r</b> and <b>l</b> between two consonants, or after
+a consonant at the end of a word, can act as a syllable nuceleus in place of
+a vowel - e.g. <i>vlna</i> (wool) - so our R1 definition for Czech takes this
+into account.
+</ul>
 
 <p>
 Below, <I>R</I>1 and <I>R</I>2 are shown for a number of English words,
@@ -107,6 +186,40 @@ Other examples:
               |&lt;---------------------&gt;|    R1
                           |&lt;---------&gt;|    R2
 </PRE>
+
+<h2>RV</h2>
+
+<p>
+The "V" in RV stands for "Vowel".  Note that for stemmers which use both
+R1 and RV, the order in which they start can vary between words (while for
+stemmers which use both R1 and R2, R2 always starts at or after R1 with them
+only coinciding when both empty).
+</p>
+
+<p>
+The definition of RV varies between stemmers:
+</p>
+
+<ul>
+<li> Armenian, Irish and Russian: RV is the region after the first vowel.
+<li> Sesotho: after first vowel, and at least 2 characters into the word.
+<li> Ukrainian: after first vowel, and at least 3 characters into the word.
+<li> Basque, Portuguese, Romanian, Spanish: these use a more complex definition
+which result in RV starting at least 3 characters into the word:
+<div class="highlight"><pre><span class="w">        </span><span class="p">(</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">(</span><span class="ow">non</span><span class="o">-</span><span class="n">v</span><span class="w"> </span><span class="ow">gopast</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="ow">gopast</span><span class="w"> </span><span class="ow">non</span><span class="o">-</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">)</span>
+<span class="w">        </span><span class="ow">or</span>
+<span class="w">        </span><span class="p">(</span><span class="w"> </span><span class="ow">non</span><span class="o">-</span><span class="n">v</span><span class="w"> </span><span class="p">(</span><span class="ow">non</span><span class="o">-</span><span class="n">v</span><span class="w"> </span><span class="ow">gopast</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="ow">next</span><span class="p">)</span><span class="w"> </span><span class="p">)</span>
+</pre></div>
+
+<li> Italian is like Basque, etc but with an exception that if the word
+starts <i>divan</i> then RV is set after that.
+<li> French uses the following definition, plus some exceptions:
+<div class="highlight"><pre><span class="w">        </span><span class="p">(</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="ow">next</span><span class="w"> </span><span class="p">)</span>
+<span class="w">        </span><span class="ow">or</span>
+<span class="w">        </span><span class="p">(</span><span class="w"> </span><span class="ow">next</span><span class="w"> </span><span class="ow">gopast</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">)</span>
+</pre></div>
+
+</ul>
 
         </div><!-- /.col-lg-10 -->
       </div><!-- /.row -->

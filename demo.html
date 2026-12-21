@@ -116,6 +116,7 @@ function lang_changed(elt) {
     words_elt.dir = results_elt.dir = 'ltr';
     if (lang === 'Porter') lang = 'English';
     else if (lang === 'Dutch_porter') lang = 'Dutch';
+    else if (lang === 'Earlymodernenglish') lang = 'Early Modern English';
   }
   words_elt.placeholder = "Enter some " + lang + " text";
   stem_demo(document.getElementById('words'));
