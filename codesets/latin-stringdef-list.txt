@@ -1,5 +1,6 @@
 /* stringdef list for accented Latin alphabet characters */
 
+stringdef .    '{U+00B7}' // MIDDLE DOT
 stringdef A`   '{U+00C0}'
 stringdef A'   '{U+00C1}'
 stringdef A^   '{U+00C2}'
@@ -68,15 +69,19 @@ stringdef y"   '{U+00FF}'
 stringdef a+   '{U+0103}' // a breve
 stringdef ak   '{U+0105}' // a ogonek
 stringdef c'   '{U+0107}' // c acute
+stringdef c^   '{U+0109}' // LATIN SMALL LETTER C WITH CIRCUMFLEX
 stringdef cv   '{U+010D}' // c caron
 stringdef dv   '{U+010F}' // d caron
 stringdef d/   '{U+0111}' // d stroke
 stringdef e.   '{U+0117}' // LATIN SMALL LETTER E WITH DOT ABOVE
 stringdef ek   '{U+0119}' // e ogonek
 stringdef ev   '{U+011B}' // e caron
+stringdef g^   '{U+011D}' // LATIN SMALL LETTER G WITH CIRCUMFLEX
 stringdef g~   '{U+011F}' // LATIN SMALL LETTER G WITH BREVE
+stringdef h^   '{U+0125}' // LATIN SMALL LETTER H WITH CIRCUMFLEX
 stringdef ik   '{U+012F}' // i ogonek
 stringdef i    '{U+0131}' // LATIN SMALL LETTER I WITHOUT DOT
+stringdef j^   '{U+0135}' // LATIN SMALL LETTER J WITH CIRCUMFLEX
 stringdef l/   '{U+0142}' // l stroke
 stringdef nv   '{U+0148}' // n caron
 stringdef oq   '{U+0151}' // o-double acute
@@ -84,14 +89,19 @@ stringdef OE   '{U+0152}' // LATIN CAPITAL LIGATURE OE
 stringdef oe   '{U+0153}' // LATIN SMALL LIGATURE OE
 stringdef rv   '{U+0159}' // r caron
 stringdef s'   '{U+015B}' // s acute
+stringdef s^   '{U+015D}' // LATIN SMALL LETTER S WITH CIRCUMFLEX
 stringdef sc   '{U+015F}' // s cedilla
 stringdef sv   '{U+0161}' // s caron
 stringdef tc   '{U+0163}' // t cedilla
 stringdef tv   '{U+0165}' // t caron
 stringdef u-   '{U+016B}' // LATIN SMALL LETTER U WITH MACRON
+stringdef u+   '{U+016D}' // LATIN SMALL LETTER U WITH BREVE
 stringdef uo   '{U+016F}' // u ring
 stringdef uq   '{U+0171}' // u-double acute
 stringdef uk   '{U+0173}' // u ogonek
 stringdef zv   '{U+017E}' // z caron
+stringdef long_s '{U+017F}' // LATIN SMALL LETTER LONG S
 stringdef s,   '{U+0219}' // s comma
 stringdef t,   '{U+021B}' // t comma
+stringdef schwa '{U+0259}' // LATIN SMALL LETTER SCHWA
+stringdef dot  '{U+0307}' // COMBINING DOT ABOVE
