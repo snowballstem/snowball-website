@@ -569,17 +569,17 @@ sample vocabulary list).
 <span class="kr">define</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="s1">&#39;aeiou</span><span class="se">{a&#39;}{e&#39;}{i&#39;}{o&#39;}{o&quot;}{oq}{u&#39;}{u&quot;}{uq}</span><span class="s1">&#39;</span>
 
 <span class="kr">define</span><span class="w"> </span><span class="n">mark_regions</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">(</span>
-
-<span class="w">    </span><span class="o">$</span><span class="n">p1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">limit</span>
-
-<span class="w">    </span><span class="p">(</span>
-<span class="w">        </span><span class="c1">// Word start with a vowel, start R1 after: V...C</span>
-<span class="w">        </span><span class="n">v</span>
-<span class="w">        </span><span class="ow">do</span><span class="w"> </span><span class="p">(</span><span class="ow">gopast</span><span class="w"> </span><span class="ow">non</span><span class="o">-</span><span class="n">v</span><span class="w"> </span><span class="ow">setmark</span><span class="w"> </span><span class="n">p1</span><span class="p">)</span>
-<span class="w">    </span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="ow">goto</span><span class="w"> </span><span class="n">v</span>
+<span class="w">    </span><span class="o">$</span><span class="p">(</span><span class="nb">cursor</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="p">(</span>
 <span class="w">        </span><span class="c1">// Word start with a non-vowel, start R1 after: C...V</span>
-<span class="w">        </span><span class="ow">gopast</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="ow">setmark</span><span class="w"> </span><span class="n">p1</span>
+<span class="w">        </span><span class="ow">next</span>
 <span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="o">$</span><span class="p">(</span><span class="nb">cursor</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="c1">// Word start with a vowel, start R1 after: V...C</span>
+<span class="w">        </span><span class="ow">gopast</span><span class="w"> </span><span class="ow">non</span><span class="o">-</span><span class="n">v</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="ow">not</span><span class="w"> </span><span class="ow">atlimit</span>
+<span class="w">    </span><span class="ow">setmark</span><span class="w"> </span><span class="n">p1</span>
 <span class="p">)</span>
 
 <span class="kr">backwardmode</span><span class="w"> </span><span class="p">(</span>
@@ -755,9 +755,12 @@ sample vocabulary list).
 <span class="p">)</span>
 
 <span class="kr">define</span><span class="w"> </span><span class="n">stem</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">(</span>
-<span class="w">    </span><span class="ow">do</span><span class="w"> </span><span class="n">mark_regions</span>
+<span class="w">    </span><span class="c1">// mark_regions signals `f` is R1 is empty - if that&#39;s the case we can</span>
+<span class="w">    </span><span class="c1">// stop early as suffixes can only be removed in R1.</span>
+<span class="w">    </span><span class="ow">test</span><span class="w"> </span><span class="n">mark_regions</span>
+
 <span class="w">    </span><span class="ow">backwards</span><span class="w"> </span><span class="p">(</span>
-<span class="w">      </span><span class="ow">do</span><span class="w"> </span><span class="n">instrum</span>
+<span class="w">        </span><span class="ow">do</span><span class="w"> </span><span class="n">instrum</span>
 <span class="w">        </span><span class="ow">do</span><span class="w"> </span><span class="n">case</span>
 <span class="w">        </span><span class="ow">do</span><span class="w"> </span><span class="n">case_special</span>
 <span class="w">        </span><span class="ow">do</span><span class="w"> </span><span class="n">case_other</span>
