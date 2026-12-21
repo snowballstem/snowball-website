@@ -103,10 +103,13 @@ buffer (musiqişünası).
 <p>
 <b>How much of the word an ending must leave.</b> An ending that begins with a consonant (the
 plural, <i>-dA</i>, <i>-dAn</i>, <i>-dIr</i>) leaves at least two letters, as many common
-nouns have two or three (<i>illər, ildə, evdə, qızlar</i>). Every other ending leaves four, and
-a one-letter ending five where the letter before it could be a buffer, so that <i>Bakı</i>,
-<i>atası</i> and <i>qızı</i> keep their last vowel. A case after a possessive is taken however
-short the word, so that <i>arasında</i> is <i>arası</i> rather than <i>arasın</i>.
+nouns have two or three (<i>illər, ildə, evdə, qızlar</i>). A one-letter ending, <i>-sI</i>
+and <i>-yA</i> leave three, so that the forms of a noun of three letters come together:
+<i>bağa</i> and <i>bağı</i> are <i>bağ</i>, <i>atası</i> is <i>ata</i> and <i>adaya</i> is
+<i>ada</i>. <i>-In</i>, <i>-nIn</i>, <i>-nI</i> and <i>-(y)lA</i> leave four: from a word of
+five letters they would take the end of <i>qadın</i> and <i>cümlə</i> but not of
+<i>qadınlar</i> and <i>cümlələr</i>. A case after a possessive is taken however short the
+word, so that <i>adının</i> is <i>adı</i> rather than <i>adın</i>.
 </p>
 
 <p>
@@ -152,8 +155,11 @@ left alone: folding ə, ı, ö and ü away loses the vowel harmony the rules dep
 <ul>
 <li>Nouns ending in a vowel and <b>s</b> lose the <b>s</b> in the possessive:
     <i>mühəndisi</i> &rarr; <i>mühənd</i>, while <i>mühəndis</i> stays.</li>
-<li>Nouns ending in <b>-In</b> lose it in some forms: <i>maşında</i> &rarr; <i>maşı</i>,
+<li>Nouns ending in <b>-In</b> lose it in some forms: <i>maşında</i> &rarr; <i>maş</i>,
     <i>termin</i> &rarr; <i>term</i>.</li>
+<li>A noun of four letters loses its own last vowel, and can then meet another word:
+    <i>bala</i> (child) and <i>bal</i> (honey) are both <i>bal</i>, <i>qara</i> (black) and
+    <i>qar</i> (snow) both <i>qar</i>.</li>
 <li>Nouns ending in <b>-dA</b> read as locatives: <i>qayda</i> &rarr; <i>qay</i>,
     <i>abidə</i> &rarr; <i>abi</i>; so does a <b>d</b>-final noun's dative: <i>kəndə</i>
     &rarr; <i>kən</i>.</li>
