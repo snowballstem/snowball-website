@@ -57,24 +57,24 @@ For example,
 </PRE>
 
 <p>
-The first argument, &nbsp;<code>SOURCE_FILE</code>, is the name of the Snowball file to be compiled. Unless you specify a different programming language to
+The first argument, <code>SOURCE_FILE</code>, is the name of the Snowball file to be compiled. Unless you specify a different programming language to
 generate code for, the default is to generate ISO C which results in two output
-files, a C source in &nbsp;<code>OUTPUT_BASE.c</code>&nbsp; and a corresponding header file in &nbsp;<code>OUTPUT_BASE.h</code>.  This is similar for other
-programming languages, e.g. if option &nbsp;<code>-java</code>&nbsp; is
-present, Java output is produced in &nbsp;<code>OUTPUT_BASE.java</code>.
+files, a C source in <code>OUTPUT_BASE.c</code> and a corresponding header file in <code>OUTPUT_BASE.h</code>.  This is similar for other
+programming languages, e.g. if option <code>-java</code> is
+present, Java output is produced in <code>OUTPUT_BASE.java</code>.
 </p>
 
 <p>
 Some options are only valid when generating code for particular programming
-languages.  For example, the &nbsp;<code>-widechars</code>,
-&nbsp;<code>-utf8</code>, &nbsp;<code>-eprefix</code>&nbsp; and
-&nbsp;<code>-vprefix</code>&nbsp; options are specific to C and C++.
+languages.  For example, the <code>-widechars</code>,
+<code>-utf8</code>, <code>-eprefix</code> and
+<code>-vprefix</code> options are specific to C and C++.
 </p>
 
 <h4>ISO C generation</h4>
 
 <p>
-In the absence of the &nbsp;<code>-eprefix</code>&nbsp; and &nbsp;<code>-vprefix</code>&nbsp; options, the list of
+In the absence of the <code>-eprefix</code> and <code>-vprefix</code> options, the list of
 declared externals in the Snowball program, for example,
 </p>
 
@@ -96,7 +96,7 @@ gives rise to a header file containing,
 ", "c") %]
 
 <p>
-If &nbsp;<code>-eprefix</code>&nbsp; is used, its string, &nbsp;<code>S1</code>, is prefixed to each external
+If <code>-eprefix</code> is used, its string, <code>S1</code>, is prefixed to each external
 name, for example
 </p>
 
@@ -118,7 +118,7 @@ would give rise to the header file,
 ", "c") %]
 
 <p>
-If &nbsp;<code>-vprefix</code>&nbsp; is used, then functions are generated to
+If <code>-vprefix</code> is used, then functions are generated to
 provide access to Snowball strings, integers and booleans. (In Snowball 3.0.x
 and earlier, Snowball variables were stored in a different way in the generated
 C code and macros were generated if <code>-vprefix</code> was used).
@@ -153,7 +153,7 @@ and generate an access function).
 </p>
 
 <p>
-The <code>-utf8</code> and <code>-widechars</code>&nbsp; options affects how
+The <code>-utf8</code> and <code>-widechars</code> options affects how
 the generated C/C++ code expects strings to be represented - UTF-8 or
 wide-character Unicode (stored using 2 bytes per codepoint), or if neither is
 specified, one byte per codepoint using either ISO-8859-1 or another encoding.
@@ -170,7 +170,7 @@ manual</a> for more details.
 </p>
 
 <p>
-The &nbsp;<code>-runtime</code>&nbsp;  option is used to prepend a path to any &nbsp;<code>#include</code>
+The <code>-runtime</code> option is used to prepend a path to any <code>#include</code>
 lines in the generated code, and is useful when the runtime header files (i.e.
 those files in the runtime directory in the standard distribution) are not
 in the same location as the generated source files. It is used when
@@ -190,7 +190,7 @@ appropriate directory structure.
 <h4>Other options</h4>
 
 <p>
-Any number of &nbsp;<code>-include</code>&nbsp; options may be present, for example,
+Any number of <code>-include</code> options may be present, for example,
 </p>
 
 <PRE>
@@ -200,8 +200,8 @@ Any number of &nbsp;<code>-include</code>&nbsp; options may be present, for exam
 </PRE>
 
 <p>
-Each &nbsp;<code>-include</code>&nbsp; is followed by a directory name. With a chain of
-directories &nbsp;<code>D1</code>, &nbsp;<code>D2</code>&nbsp; ... &nbsp;<code>Dn</code>, a Snowball &nbsp;<code>get</code>&nbsp; directive,
+Each <code>-include</code> is followed by a directory name. With a chain of
+directories <code>D1</code>, <code>D2</code> ... <code>Dn</code>, a Snowball <code>get</code> directive,
 </p>
 
 [% highlight("
@@ -209,7 +209,7 @@ directories &nbsp;<code>D1</code>, &nbsp;<code>D2</code>&nbsp; ... &nbsp;<code>D
 ") %]
 
 <p>
-causes &nbsp;<code>F</code>&nbsp; to be searched for in the successive locations,
+causes <code>F</code> to be searched for in the successive locations,
 </p>
 
 <PRE>
@@ -221,15 +221,15 @@ causes &nbsp;<code>F</code>&nbsp; to be searched for in the successive locations
 </PRE>
 
 <p>
-&#x2014; that is, the current directory, followed in turn by directories &nbsp;<code>D1</code>&nbsp; to
+&#x2014; that is, the current directory, followed in turn by directories <code>D1</code> to
 <code>Dn</code>.
 </p>
 
 <h2>The Snowball API</h2>
 
 <p>
-To access Snowball from C, include the header &nbsp;<code>api.h</code>, and any headers
-generated from the Snowball scripts you wish to use. &nbsp;<code>api.h</code>&nbsp; declares
+To access Snowball from C, include the header <code>api.h</code>, and any headers
+generated from the Snowball scripts you wish to use. <code>api.h</code> declares
 </p>
 
 [% highlight("
@@ -257,8 +257,8 @@ This can be set up by,
 ", "c") %]
 
 <p>
-This defines the current string as the &nbsp;<code>i</code>&nbsp; bytes of data starting at
-address &nbsp;<code>b</code>. The externals can then be called,
+This defines the current string as the <code>i</code> bytes of data starting at
+address <code>b</code>. The externals can then be called,
 </p>
 
 [% highlight("
@@ -283,11 +283,11 @@ And later,
 <p>
 To release the space raised by z back to the system. You can do this for a
 number of Snowball modules at the same time: you will need a separate
-<code>struct SN_env * z;</code>&nbsp; for each module.
+<code>struct SN_env * z;</code> for each module.
 </p>
 
 <p>
-The current string is given by the &nbsp;<code>z-&gt;l</code>&nbsp; bytes of data starting at &nbsp;<code>z-&gt;p</code>.
+The current string is given by the <code>z-&gt;l</code> bytes of data starting at <code>z-&gt;p</code>.
 The string is not zero-terminated, but you can zero terminate it yourself with
 </p>
 
@@ -308,7 +308,7 @@ The string is not zero-terminated, but you can zero terminate it yourself with
 
 <p>
 The values of the other variables can be accessed via the functions that are
-generated if the <code>-vprefix</code>&nbsp; option is used, although this
+generated if the <code>-vprefix</code> option is used, although this
 should not usually be necessary:
 </p>
 
@@ -318,8 +318,8 @@ should not usually be necessary:
 
 <p>
 The stemming scripts on this Web site use Snowball very simply.
-<code>-vprefix</code>&nbsp; is left unset, and
-&nbsp;<code>-eprefix</code>&nbsp; is set to the name of the Snowball
+<code>-vprefix</code> is left unset, and
+<code>-eprefix</code> is set to the name of the Snowball
 script (with is usually the name of language the script stems).
 </p>
 
@@ -509,12 +509,12 @@ constructions like this:
 ') %]
 
 <p>
-Suppose &nbsp;<code>C1</code>&nbsp; gives <B><I>t</I></B>, the delete removes the slice established on the first
-line, and &nbsp;<code>C2</code>&nbsp; gives <B><I>f</I></B>, so C3 is done with <B><I>c</I></B> set back to the value it had
-before &nbsp;<code>C1</code>&nbsp; was obeyed &#x2014; but this old value does not take account of the byte shift
+Suppose <code>C1</code> gives <B><I>t</I></B>, the delete removes the slice established on the first
+line, and <code>C2</code> gives <B><I>f</I></B>, so C3 is done with <B><I>c</I></B> set back to the value it had
+before <code>C1</code> was obeyed &#x2014; but this old value does not take account of the byte shift
 caused by the delete. This problem was foreseen from the beginning when designing
 Snowball, and recognised as a minor issue because it is an unnatural thing to want to
-do. (<code>C3</code>&nbsp; should not be an alternative to something which has deletion as an
+do. (<code>C3</code> should not be an alternative to something which has deletion as an
 occasional side-effect.) It may be addressed in the future.
 </p>
 
