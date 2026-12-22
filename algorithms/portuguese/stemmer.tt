@@ -20,6 +20,9 @@ tend to do this to some extent.
 
 <ul>
 <li>2005-06-15: Added rules to remove <i>-ante</i>, <i>-antes</i> and <i>-ância</i>
+<li>2015-09-02: Replace two rules left over from the Spanish algorithm
+(<i>-logía</i>&rarr;<i>-logías</i> is now <i>-logia</i>&rarr;<i>-logias</i>;
+<i>-ución</i>&rarr;<i>-uciones</i> is now <i>-ução</i>&rarr;<i>-uções</i>).
 </ul>
 
 [% algorithm_vocab([40, 'boa', 'quiabo']) %]
