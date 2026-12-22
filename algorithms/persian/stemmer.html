@@ -107,11 +107,25 @@ prefix&#8209;stem separators in the next phase, then deleted afterwards.
 
 <p>
 The algorithm handles the present-tense marker prefixes <em>mi-</em> and
-<em>nemi-</em>.  To avoid false matches on words that happen to begin with the
-same syllables but are not prefixed forms (e.g. <em>miladi</em> "AD/CE",
-<em>miyan</em> "among"), a zero-width non-joiner must be present between the
-prefix and the stem. In formal Persian orthography these prefixes are written
-with a half-space before the stem, so this requirement is natural.
+<em>nemi-</em>.  In formal Persian orthography these prefixes are written with
+a zero-width non-joiner before the stem, so forms with a ZWNJ are handled
+directly (requiring at least two characters after the prefix).
+</p>
+
+<p>
+Because the half-space is often omitted in real text, joined forms without a
+ZWNJ are also handled conservatively.  To avoid false matches on words that
+merely begin with the same letters (e.g. <em>miladi</em> "AD/CE",
+<em>miyan</em> "among", <em>meybod</em>, <em>micro-</em> loanwords) or on
+compounds that have a ZWNJ later in the word (e.g. <em>mish-mast</em>), a
+joined prefix is only matched when the word contains no ZWNJ, has at least two
+characters after the prefix, and ends in <em>dal</em>, <em>te</em>, or
+<em>mim</em> (which covers most present/past verb endings while rejecting
+adjectives and names in <em>ye</em>, <em>nun</em>, etc.).  For joined
+<em>mi-</em>, the following letters must also match a clean verb-initial
+pattern (excluding non-verb prefixes such as <em>meybod</em>, <em>micro-</em>,
+and <em>meidavud</em>); the impersonal modal <em>mitavan</em> is matched
+directly.  Joined <em>nemi-</em> requires no further stem-start restriction.
 </p>
 
 <p>
@@ -122,12 +136,6 @@ suffix rules in a later step.
 <p>
 The prefix <em>mi-</em> is removed, but the prefix <em>nemi-</em> negates the
 sense which changes the meaning, so we leave this in place.
-</p>
-
-<p>
-(We also investigated setting the flag, but not removing the prefix, if
-<em>mi-</em> or <em>nemi-</em> is present but not followed by a ZWNJ but this
-introduced too many false conflations.)
 </p>
 
 <p>
@@ -243,9 +251,10 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <li><strong>No POS tagger</strong> &mdash; The original HPS routes tokens to noun, adjective,
     or verb rules via a POS tagger. This implementation uses a fixed heuristic
     order (noun/adjective, then verb) for portability and simplicity.</li>
-<li><strong>ZWNJ-gated prefix stripping</strong> &mdash; Prefixes are only stripped when a
-    zero-width non-joiner separates them from the stem, preventing false matches
-    on words that begin with the same syllables.</li>
+<li><strong>Guarded prefix stripping</strong> &mdash; Prefixes with a zero-width
+    non-joiner are handled directly; joined <em>mi-</em> and <em>nemi-</em>
+    without a ZWNJ are gated on verb-final letters and (for <em>mi-</em>)
+    stem-initial patterns to avoid false matches on non-verb words.</li>
 <li><strong>Conservative <em>-eh</em> stripping</strong> &mdash; The past-participle marker
     <em>-eh</em> is only removed when the preceding character is <em>d</em> or <em>t</em>,
     preserving the large number of Persian and Arabic-origin words that
@@ -260,6 +269,10 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <h2>History of functional changes to the algorithm</h2>
 
 <ul>
+<li>Snowball 3.3.0: joined <em>mi-</em> and <em>nemi-</em> (without a ZWNJ) are
+    now handled when the word contains no ZWNJ, ends in <em>dal</em>,
+    <em>te</em>, or <em>mim</em>, and (for <em>mi-</em>) matches an allowed
+    stem start, plus <em>mitavan</em>.</li>
 <li>Snowball 3.3.0: <em>-ani</em> now removes only the final <em>ye</em>
     (leaving <em>-an</em> for the next pass), and <em>-gi</em> preceded by
     <em>nun</em> or <em>re</em> now removes only the final <em>ye</em>.</li>
@@ -386,6 +399,11 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 
 <span class="kr">integers</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">p1</span><span class="w"> </span><span class="p">)</span>
 
+<span class="c1">// Common final letters of mi-/nemi- verbs (present/past person endings -d, -m</span>
+<span class="c1">// and past stems in -d/-t). Used when inferring a missing ZWNJ after mi-/nemi-.</span>
+<span class="kr">groupings</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">verb_end</span><span class="w"> </span><span class="p">)</span>
+<span class="kr">define</span><span class="w"> </span><span class="n">verb_end</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{dal}{te}{mim}</span><span class="s1">&#39;</span>
+
 <span class="c1">// ============================================================================</span>
 <span class="c1">//  PHASE 1 — NORMALIZATION (forward)</span>
 <span class="c1">//  - Unify Arabic forms to Persian letters for stable downstream matching.</span>
@@ -414,9 +432,15 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <span class="c1">// ============================================================================</span>
 <span class="c1">//  PHASE 2 — PREFIX HANDLING (forward, anchored)</span>
 <span class="c1">//  - HPS: handle known prefixes before suffix processing.</span>
-<span class="c1">//  - Requires ZWNJ (U+200C) between prefix and stem to avoid mishandling</span>
-<span class="c1">//    words that begin with the same syllables but are not prefixed forms.</span>
-<span class="c1">//  - At least two characters are required after the prefix.</span>
+<span class="c1">//  - Prefixes with ZWNJ (U+200C) are handled unconditionally (with at least</span>
+<span class="c1">//    two characters remaining after the prefix).</span>
+<span class="c1">//  - Joined forms without ZWNJ are handled conservatively:</span>
+<span class="c1">//    * Words with an internal ZWNJ are skipped (compounds like میش‌مست).</span>
+<span class="c1">//    * Joined nemi- requires a verb_end final letter (dal/te/mim) and &gt;= 2</span>
+<span class="c1">//      characters after the prefix.</span>
+<span class="c1">//    * Joined mi- also checks the following stem letters, with nested</span>
+<span class="c1">//      exclusions for non-verb words (e.g. meybod, micro-, meidavud), plus</span>
+<span class="c1">//      the exact impersonal modal mitavan (می‌توان).</span>
 <span class="c1">//  - Sets `saw_present_prefix` when matching {mi}/{nemi} to enable person endings later.</span>
 <span class="c1">//  - Note: negating derivational prefixes na- and bi- are intentionally not</span>
 <span class="c1">//    stripped as they create words with opposite meanings (e.g. na+dorost =</span>
@@ -431,6 +455,45 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <span class="w">        </span><span class="p">(</span><span class="ow">hop</span><span class="w"> </span><span class="mi">2</span><span class="w">  </span><span class="ow">set</span><span class="w"> </span><span class="n">saw_present_prefix</span><span class="p">)</span>
 <span class="w">    </span><span class="s1">&#39;</span><span class="se">{mim}{ye}{half_space}</span><span class="s1">&#39;</span><span class="w">       </span><span class="c1">// MI‌ + ZWNJ</span>
 <span class="w">        </span><span class="p">(</span><span class="ow">hop</span><span class="w"> </span><span class="mi">2</span><span class="w">  </span><span class="ow">delete</span><span class="w">  </span><span class="ow">set</span><span class="w"> </span><span class="n">saw_present_prefix</span><span class="p">)</span>
+<span class="w">    </span><span class="s1">&#39;</span><span class="se">{nun}{mim}{ye}</span><span class="s1">&#39;</span><span class="w">              </span><span class="c1">// joined NEMI (no ZWNJ): detect but keep</span>
+<span class="w">        </span><span class="p">(</span>
+<span class="w">          </span><span class="ow">test</span><span class="w"> </span><span class="ow">backwards</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">verb_end</span><span class="w"> </span><span class="ow">next</span><span class="w"> </span><span class="p">)</span>
+<span class="w">          </span><span class="ow">not</span><span class="w"> </span><span class="p">(</span><span class="ow">goto</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{half_space}</span><span class="s1">&#39;</span><span class="p">)</span>
+<span class="w">          </span><span class="ow">set</span><span class="w"> </span><span class="n">saw_present_prefix</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">    </span><span class="s1">&#39;</span><span class="se">{mim}{ye}</span><span class="s1">&#39;</span><span class="w">                   </span><span class="c1">// joined MI (no ZWNJ)</span>
+<span class="w">        </span><span class="p">(</span>
+<span class="w">          </span><span class="p">(</span>
+<span class="w">            </span><span class="ow">test</span><span class="w"> </span><span class="ow">backwards</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">verb_end</span><span class="w"> </span><span class="ow">next</span><span class="w"> </span><span class="p">)</span>
+<span class="w">            </span><span class="kr">among</span><span class="w"> </span><span class="p">(</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{aa}</span><span class="s1">&#39;</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{pe}</span><span class="s1">&#39;</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{khe}</span><span class="s1">&#39;</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{shin}</span><span class="s1">&#39;</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{ye}</span><span class="s1">&#39;</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{be}</span><span class="s1">&#39;</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{gaf}</span><span class="s1">&#39;</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{kaf}</span><span class="s1">&#39;</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{te}{vav}</span><span class="s1">&#39;</span><span class="w">         </span><span class="c1">// mitavan-, mitun-</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{dal}{heh}</span><span class="s1">&#39;</span><span class="w">        </span><span class="c1">// mideh-</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{dal}{alef}</span><span class="s1">&#39;</span><span class="w">       </span><span class="c1">// midan-, midar-, midad-, midasht-</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{re}{vav}</span><span class="s1">&#39;</span><span class="w">         </span><span class="c1">// mirav-</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{re}{fe}</span><span class="s1">&#39;</span><span class="w">          </span><span class="c1">// miraft-</span>
+<span class="w">                  </span><span class="p">(</span><span class="ow">not</span><span class="w"> </span><span class="p">(</span><span class="ow">goto</span><span class="w"> </span><span class="s1">&#39;</span><span class="se">{half_space}</span><span class="s1">&#39;</span><span class="p">)</span><span class="w"> </span><span class="ow">delete</span><span class="w"> </span><span class="ow">set</span><span class="w"> </span><span class="n">saw_present_prefix</span><span class="p">)</span>
+<span class="w">              </span><span class="c1">// Non-verb exclusions (longest match wins and does nothing)</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{be}{dal}</span><span class="s1">&#39;</span><span class="w">         </span><span class="c1">// meybod (میبد)</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{kaf}{re}{vav}</span><span class="s1">&#39;</span><span class="w">    </span><span class="c1">// micro- (میکروگرم, میکروسافت, ...)</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{kaf}{re}{be}</span><span class="s1">&#39;</span><span class="w">     </span><span class="c1">// microbe (میکربات)</span>
+<span class="w">              </span><span class="s1">&#39;</span><span class="se">{dal}{alef}{vav}</span><span class="s1">&#39;</span><span class="w">  </span><span class="c1">// meidavud (میداود, میداوود)</span>
+<span class="w">                  </span><span class="p">()</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">          </span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="p">(</span>
+<span class="w">            </span><span class="c1">// Impersonal modal mitavan (می‌توان)</span>
+<span class="w">            </span><span class="s1">&#39;</span><span class="se">{te}{vav}{alef}{nun}</span><span class="s1">&#39;</span><span class="w"> </span><span class="ow">atlimit</span>
+<span class="w">            </span><span class="ow">delete</span>
+<span class="w">            </span><span class="ow">set</span><span class="w"> </span><span class="n">saw_present_prefix</span>
+<span class="w">          </span><span class="p">)</span>
+<span class="w">        </span><span class="p">)</span>
 <span class="w">  </span><span class="p">)</span>
 <span class="p">)</span>
 
