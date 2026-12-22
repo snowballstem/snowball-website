@@ -118,9 +118,11 @@ $$vars{algorithm_lis} = sub {
 <li> <a href="https://raw.githubusercontent.com/snowballstem/snowball-data/main/$id/voc.txt">Sample $lang_name vocabulary</a></li>
 <li> <a href="https://raw.githubusercontent.com/snowballstem/snowball-data/main/$id/output.txt">Its stemmed equivalent</a></li>
 __END__
-    if (-f "algorithms/$id/stop.txt") {
+    my $stop_file = "../snowball-stopwords/stopwords/$id.txt";
+    if (-f $stop_file) {
+	system("cp", "-a", $stop_file, "$outpath/algorithms/$id/$id.txt") == 0 or die "Failed to copy '$stop_file'\n";
 	$out .= << "__END__";
-<li> <a href="stop.txt">$lang_name stop word list (UTF-8 encoding)</a>
+<li> <a href="$id.txt">$lang_name stop word list (UTF-8 encoding)</a>
 __END__
     }
     if (defined $wikipedia_url) {

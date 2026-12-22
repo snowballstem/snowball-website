@@ -29,6 +29,12 @@ jobs:
           repository: snowballstem/snowball-data
           path: snowball-data
 
+      - name: Checkout snowball-stopwords
+        uses: actions/checkout@v7
+        with:
+          repository: snowballstem/snowball-stopwords
+          path: snowball-stopwords
+
       - name: Install dependencies
         run: |
           sudo apt-get update
@@ -37,8 +43,7 @@ jobs:
 
       - name: Build snowball
         run: |
-          mv snowball ../snowball
-          mv snowball-data ../snowball-data
+          mv snowball snowball-data snowball-stopwords ..
           cd ../snowball
           make -sj2
           make -sj2 js
