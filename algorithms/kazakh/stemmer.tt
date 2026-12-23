@@ -7,23 +7,16 @@
 </ul>
 
 [% algorithm_vocab([
-    'мектеп', 'мектепке', 'мектепте', 'мектептен', 'мектептің', 'мектептер',
-    'мектептерде', 'мектебі', 'мектебін', 'мектебінде', 'мектебіміз',
-    'кітап', 'кітабы', 'кітабын', 'кітабына', 'кітапты', 'кітаптар', 'кітаптарымызда',
-    'аудан', 'ауданы', 'ауданда', 'ауданында', 'ауданындағы', 'аудандар', 'ауданның',
+    'мектеп', 'мектепке', 'мектептің', 'мектептерде', 'мектебі', 'мектебінде', 'мектебіміз',
+    'кітап', 'кітабы', 'кітабына', 'кітапты', 'кітаптарымызда',
+    'аудан', 'ауданы', 'ауданында', 'ауданындағы', 'аудандар',
+    'орын', 'орны', 'орнында', 'орындар',
+], [
     'қазақстан', 'қазақстанның', 'қазақстанда', 'қазақстандық', 'қазақстандықтар',
     'жоспар', 'жоспарлар', 'жоспары', 'жоспарлады', 'жоспарлаған', 'жоспарланды',
-    'келді', 'келмеген', 'келмеді', 'келгендер', 'келгенін',
-    'дамыту', 'дамытуға', 'дамытуы', 'дамытады', 'дамытты',
-], [
-    'мектеп', 'мектеп', 'мектеп', 'мектеп', 'мектеп', 'мектеп',
-    'мектеп', 'мектеп', 'мектеп', 'мектеп', 'мектеп',
-    'кітап', 'кітап', 'кітап', 'кітап', 'кітап', 'кітап', 'кітап',
-    'аудан', 'ауда', 'аудан', 'аудан', 'аудан', 'аудан', 'аудан',
-    'қазақстан', 'қазақстан', 'қазақстан', 'қазақстан', 'қазақстан',
-    'жоспар', 'жоспар', 'жоспар', 'жоспар', 'жоспар', 'жоспарлан',
-    'кел', 'кел', 'кел', 'келген', 'келген',
-    'дамыту', 'дамыту', 'дамыту', 'дамыт', 'дамыт',
+    'келді', 'келмеген', 'келгендер', 'келгенін',
+    'дамыту', 'дамытуға', 'дамытады',
+    'халық', 'халқы', 'халқының',
 ]) %]
 
 <h2>Kazakh</h2>
@@ -60,9 +53,9 @@ an <code>among</code> table; an entry is accepted only if
 <ul>
 <li> its vowel class matches the last non-glide vowel of what precedes it
      (у, и and ю are transparent; a base with no other vowel, such as
-     <i>туризм</i>, accepts either class, and a base ending in к or г
+     <i>туризм</i>, accepts either class, and a base ending in к, г or ь
      accepts front suffixes whatever its vowels, which is how loanwords
-     such as <i>банк</i> behave),
+     such as <i>банк</i> and <i>автомобиль</i> behave),
 <li> its initial consonant fits the final sound of the base as described
      above, and
 <li> the base keeps at least one vowel and either three letters or a vowel
@@ -75,7 +68,9 @@ then the denominal verbaliser <i>-ла</i>.  If no tense ending matches, the
 nominal suffixes are removed in a loop until none applies, and then a
 participle ending that the nominal suffixes may have covered.  Finally, if a
 vowel-initial suffix was removed, б ғ г at the end of the stem are restored
-to п қ к and an elided ы/і is put back before a final н, з or қ.
+to п қ к, and an elided ы/і is put back before a final н, з or қ and in a
+few listed roots.  Voicing is undone only after a vowel, so <i>гербі</i> and
+<i>рейтингі</i> keep the б and г of the loanword.
 </p>
 
 <p>
@@ -106,8 +101,8 @@ the verbal noun <i>-у</i>, stripping voice, and reading <i>-ны</i> after a
 vowel as the accusative.  Each variant landed within the noise of 132
 queries, and those runs are not part of the published results, so they
 establish neither a direction nor a size.  The remaining rules were decided
-from probe words and from the author's reading of news text, with no
-frequency count behind them.
+from probe words and from the author's reading of news text, except where a
+count is given.  Counts are from 25 million words of Kazakh Wikipedia.
 </p>
 
 <ul>
@@ -123,18 +118,22 @@ frequency count behind them.
      active an agent, so <i>жарияланды</i> "was published" is a better index
      term as <i>жариялан</i> than as <i>жарияла</i>.
 <li> First and second person endings (<i>-мын, -сың, -сыз, -м, -ң</i>).
-     The author judged them rare in written text, and the same strings end
-     many content nouns: <i>білім</i> "education", <i>бағдарлама</i>
-     "programme", <i>тәуелсіз</i> "independent".  The privative
-     <i>-сыз/-сіз</i> is left for the same reason.  No count was made, and
-     the cost is that <i>оқисыз</i> "you read" stays whole.
-<li> The habitual participle <i>-атын/-етін</i> after a consonant, which
-     cannot be told from the very common nouns in <i>-ат/-ет</i> with
-     possessive and accusative (<i>мемлекет-і-н</i> "its state",
-     <i>қызмет-і-н</i>).  The author judged the nouns the larger class, so
-     the nominal chain reads the participle that way, and <i>болатын</i>,
-     <i>болатынын</i> and <i>болатындар</i> all give <i>болат</i>, while
-     <i>айтатын</i> gives <i>айтат</i>.  After a vowel the <i>-й-</i> makes
+     They are 0.5% of running words, and the same strings end many content
+     nouns: <i>білім</i> "education", <i>бағдарлама</i> "programme",
+     <i>тәуелсіз</i> "independent".  Two shapes are removed because roots
+     hardly ever have them: the plural possessive (<i>еліміз</i> "our
+     country") and <i>-м</i> or <i>-ң</i> followed by the dative
+     <i>-а/-е</i> (<i>үйіме</i> "to my house").  A noun that ends in м takes
+     <i>-ға/-ге</i> instead (<i>білімге</i>).  The cost is that
+     <i>үйім</i> "my house" stays whole while <i>үйіме</i> gives
+     <i>үй</i>.  The privative <i>-сыз/-сіз</i> is left for the same reason.
+<li> The habitual participle <i>-атын/-етін</i> after a consonant, which has
+     the same shape as nouns in <i>-ат/-ет</i> with possessive and
+     accusative (<i>мемлекет-і-н</i> "its state", <i>қызмет-і-н</i>).  The
+     participle is over five times as common, but reading it as a noun
+     keeps those nouns whole, and <i>болатын</i>, <i>болатынын</i> and
+     <i>болатындар</i> all give <i>болат</i>, while <i>айтатын</i> gives
+     <i>айтат</i>.  After a vowel the <i>-й-</i> makes
      the participle unambiguous and the finite tense table strips bare
      <i>-йтын/-йтін</i> (<i>жасайтын</i> gives <i>жаса</i>).  With a nominal
      suffix on top the nominal chain again reads <i>-ын</i> as possessive
@@ -142,19 +141,19 @@ frequency count behind them.
      participle table therefore has no <i>-атын/-етін/-йтын/-йтін</i>
      entries.  Those strings cannot match, and putting them back changes
      no word in the sample vocabulary.
-<li> The reflexive <i>-ын/-ін</i>, on the argument that it ends too many
-     roots (<i>дайын</i>, <i>ақын</i>, <i>тұрғын</i>, <i>жақын</i>).  That
-     argument protects those words only from the verb chain.  The nominal
-     chain reads their <i>-ын</i> as possessive plus accusative, so the
-     output has <i>дайын</i> as <i>дай</i>, <i>ақын</i> as <i>ақ</i>,
-     <i>тұрғын</i> as <i>тұрық</i>, <i>жақын</i> as <i>жақ</i>, and also
-     <i>мүмкін</i> "possible" as <i>мүмк</i>.
+<li> The reflexive <i>-ын/-ін</i>, because it ends many roots
+     (<i>дайын</i> "ready", <i>ақын</i> "poet", <i>тұрғын</i> "resident",
+     <i>жақын</i> "near").  The nominal chain would still read their
+     <i>-ын</i> as possessive plus accusative and turn <i>ақын</i> into
+     <i>ақ</i> "white", so the commonest such roots are listed.  A rule on
+     length would not do, because <i>жолын</i> "his road" and <i>санын</i>
+     "its number" have the same shape and are inflected.
 <li> The past participle <i>-ған/-ген</i> and converb <i>-ып/-іп</i> on a
      one-syllable base (<i>болған</i>, <i>айтқан</i>, <i>келген</i>,
-     <i>болып</i>).  The author's judgment, not a count, is that
-     one-syllable verbs are mostly auxiliaries whose participles may as well
-     stay distinct terms, while nouns such as <i>дүкен</i> "shop",
-     <i>науқан</i> "campaign", <i>кәсіп</i> "trade" would otherwise be cut.
+     <i>болып</i>).  Many of these verbs are auxiliaries whose participles
+     may as well stay distinct terms, while nouns such as <i>дүкен</i>
+     "shop", <i>науқан</i> "campaign", <i>кәсіп</i> "trade" would otherwise
+     be cut.  The verbs are over ten times as common as the nouns.
      The nominal suffixes still come off, so <i>болғаны</i> gives
      <i>болған</i> and <i>келгенін</i> gives <i>келген</i>.
 <li> The similative <i>-дай/-дей/-тай/-тей</i>.  The author judged it rare
@@ -172,8 +171,10 @@ the reading that is more frequent in running text:
 <ul>
 <li> <i>-ны</i> after a vowel is read as the accusative (<i>бала-ны</i>),
      so a noun ending in н with the possessive loses its н:
-     <i>ауданы</i> "its district" gives <i>ауда</i> while every other form
-     of <i>аудан</i> keeps it.  Vowel-final nouns are the larger class.
+     <i>романы</i> "his novel" gives <i>рома</i>.  After <i>-да</i> and
+     <i>-о</i> the н is far more often the end of the root, so there the
+     vowel is read as the possessive (<i>аудан-ы</i>, <i>чемпион-ы</i>), and
+     it is <i>руданы</i> and <i>видеоны</i> that go wrong.
 <li> <i>-сы</i> after consonant + ы/і is read as noun in <i>-ыс</i> plus
      possessive (<i>жұмыс-ы</i>, <i>облыс-ы</i>, <i>Мәжіліс-і</i>), so a
      lemma such as <i>желі</i> "network" gives <i>желіс</i> in its
@@ -185,11 +186,11 @@ the reading that is more frequent in running text:
 <li> Accusative <i>-ны</i> is refused after <i>-ға/-ге/-қа/-ке</i> so that
      participles with the possessive are not cut (<i>болғаны</i> stays
      <i>болған</i>); the price is <i>теңгені</i> giving <i>теңген</i>.
-<li> <i>-ғы/-гі/-қы/-кі</i> after a consonant is read as the adjective of
-     time or place (<i>жылғы</i>, <i>сыртқы</i>), so a root that elides its
-     vowel before the possessive is cut.  <i>халқы</i> "its people" gives
-     <i>хал</i>, while <i>халқының</i> goes through the case and possessive
-     slots and gives <i>халық</i>.
+<li> An elided vowel is always restored before қ (<i>халқы</i>,
+     <i>халық</i>), but before к, п and л only in listed roots such as
+     <i>мүлік</i> "property" and <i>әріп</i> "letter", because <i>паркі</i>
+     "its park" and <i>жалпы</i> "general" have the same shape as
+     <i>мүлкі</i> and <i>ғұрпы</i>.
 <li> A final <i>-ы/-і</i> after a consonant is read as the possessive, so
      <i>Алматы</i> gives <i>алмат</i> and <i>президенті</i> gives
      <i>президент</i>.  Only the verb chain's <i>-ты/-ті</i> is restricted
@@ -202,67 +203,67 @@ Surnames in <i>-ев</i> after a back vowel take back suffixes in practice
 and the harmony check allows for this.
 </p>
 
+<h3>Hyphens and apostrophes</h3>
+
+<p>
+Kazakh in Cyrillic has no apostrophe.  A hyphen joins the parts of a paired
+word, and only the part after the last hyphen is stemmed, so
+<i>бала-шағалар</i> gives <i>бала-шаға</i>.  A hyphen also attaches a suffix
+to an abbreviation or a number (<i>АҚШ-тың</i>).  There is no rule for that,
+and such a form is best split at the hyphen before stemming.
+</p>
+
 <h3>Measured effect</h3>
 
 <p>
 On the news collection (132 queries), BM25 recall@10 is 0.524 without
-stemming, 0.626 with this algorithm, 0.637 with the analyser's rule engine
+stemming, 0.630 with this algorithm, 0.637 with the analyser's rule engine
 run without its dictionary, and 0.663 with the dictionary-backed analyser.
-The gain over no stemming has a paired-bootstrap 95% interval of [+0.048,
-+0.156].  The difference to the analyser is -0.037 with interval [-0.077,
--0.002], and to the engine without dictionary -0.011 with interval
-[-0.048, +0.024].  On the Wikipedia collection (300 queries) recall@10 is
+The gain over no stemming has a paired-bootstrap 95% interval of [+0.053,
++0.161].  The difference to the analyser is -0.034 with interval [-0.074,
++0.003], and to the engine without dictionary -0.007 with interval
+[-0.044, +0.027].  On the Wikipedia collection (300 queries) recall@10 is
 0.830, 0.920, 0.910 and 0.910 in the same order.
 </p>
 
 <p>
 On KazQAD, an independent benchmark of 1,929 test questions judged against
 825,309 Kazakh Wikipedia passages (BM25 k1=0.9, b=0.4), nDCG@10 is 0.219
-without stemming and 0.290 with this algorithm, a gain of +0.071 with 95%
-interval [+0.059, +0.083].  The dictionary-backed analyser scores 0.288,
-a difference from this algorithm of -0.002 with interval [-0.009, +0.005],
-and the engine without dictionary scores 0.273, a difference of -0.017
-with interval [-0.026, -0.009].
+without stemming and 0.292 with this algorithm, a gain of +0.073 with 95%
+interval [+0.061, +0.085].  The dictionary-backed analyser scores 0.288,
+a difference from this algorithm of -0.004 with interval [-0.012, +0.003],
+and the engine without dictionary scores 0.273, a difference of -0.020
+with interval [-0.028, -0.011].
 </p>
 
-<p>
-So the dictionary-backed analyser is ahead by about 0.04 recall@10 on the
-news set, with an interval that excludes zero.  On the Wikipedia
-collection this algorithm is 0.010 ahead of it, with no interval computed
-for that pair, and on KazQAD the difference is inside its interval.  The
-news-set gap has no established cause.
-</p>
-
-<h3>Questions for reviewers</h3>
+<h3>Choices that could go the other way</h3>
 
 <p>
-The following decisions were taken on the author's judgment and would
-benefit from a native speaker's or a maintainer's view:
+Ismat Samadov counted the forms behind several of these choices in Kazakh
+Wikipedia (25 million words) and in the Kazakh part of the WMT news crawl
+(89 million words).
 </p>
 
 <ul>
-<li> Consonant-stem habitual participles stem to the <i>-ат/-ет</i> noun
-     class (<i>айтатын</i> gives <i>айтат</i>, <i>болатын</i> gives
-     <i>болат</i>), while vowel-stem <i>жасайтын</i> gives <i>жаса</i>.  Is
-     the judgment that <i>-ат/-ет</i> noun + possessive + accusative
-     outnumbers participle + <i>-ын</i> plausible for news and Wikipedia
-     text?  The participle table does not list them, because that reading
-     is never reached.
-<li> One-syllable <i>-ған/-ып</i> forms (<i>болған</i>, <i>болып</i>,
-     <i>айтқан</i>, <i>келген</i>) stay whole and are indexed apart from
-     <i>бол</i>, <i>айт</i>, <i>кел</i>.  Is that acceptable, and are
-     <i>дүкен</i>, <i>мекен</i>, <i>науқан</i>, <i>кәсіп</i>, <i>тәртіп</i>
-     the nouns worth protecting?
-<li> Verbal nouns in <i>-у</i> are treated as lexicalised across the board.
-     Is that defensible, or only for a subset such as <i>сайлау</i>,
-     <i>кездесу</i>, <i>дамыту</i>?
-<li> First and second person endings and <i>-сыз/-сіз</i> are assumed rare
-     in written Kazakh without a count.  How frequent are they in the text
-     this stemmer will index?
-<li> Roots in <i>-ын/-ін</i> are cut by the possessive reading
-     (<i>тұрғын</i> gives <i>тұрық</i>, <i>мүмкін</i> gives <i>мүмк</i>).
-     Is that acceptable collateral, or does it warrant a guard?
+<li> The letter before <i>-атын/-етін</i> mostly tells the participle from
+     the noun.  After л, н, р, с, т or з it is the participle 93% of the
+     time, and after б, д, ж, к, қ, м, п or х it is the noun 95% of the
+     time.  A rule built on that would give <i>болатын</i> the stem
+     <i>бол</i>, but would cut <i>университетін</i> and <i>саясатын</i>.
+<li> Removing <i>-ған/-ып</i> from one-syllable verbs, except in a list of
+     nouns, would give 1.7% of running words the stem of their verb
+     (<i>болып</i> and <i>болған</i> with <i>бол</i>).
+<li> About 60% of the occurrences of words in <i>-у</i> are words that a
+     dictionary also lists as nouns.
+<li> First and second person endings are 0.5% of running words in Wikipedia
+     and 2% in news.
 </ul>
+
+<p>
+The first two were tried on KazQAD.  Neither changed nDCG@10 measurably
+(+0.001 with 95% interval [-0.001, +0.003], and +0.001 with interval
+[-0.003, +0.004]), so the simpler rules stay.
+</p>
 
 <h2>The full algorithm in Snowball</h2>
 

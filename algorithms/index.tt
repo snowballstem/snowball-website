@@ -57,6 +57,7 @@ language - we have marked our recommended option in bold:
   <li>Turkic stemmers:</li>
   <ul>
       <li><a href="/algorithms/azerbaijani/stemmer.html">Azerbaijani</a></li>
+      <li><a href="/algorithms/kazakh/stemmer.html">Kazakh</a></li>
       <li><a href="/algorithms/turkish/stemmer.html">Turkish</a></li>
   </ul>
   <li><a href="/algorithms/arabic/stemmer.html">Arabic</a></li>
@@ -68,7 +69,6 @@ language - we have marked our recommended option in bold:
   <li><a href="/algorithms/hungarian/stemmer.html">Hungarian</a></li>
   <li><a href="/algorithms/indonesian/stemmer.html">Indonesian</a></li>
   <li><a href="/algorithms/irish/stemmer.html">Irish Gaelic</a></li>
-  <li><a href="/algorithms/kazakh/stemmer.html">Kazakh</a></li>
   <li><a href="/algorithms/lithuanian/stemmer.html">Lithuanian</a></li>
   <li><a href="/algorithms/nepali/stemmer.html">Nepali</a></li>
   <li><a href="/algorithms/persian/stemmer.html">Persian</a></li>
