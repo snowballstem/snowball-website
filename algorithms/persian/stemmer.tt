@@ -136,11 +136,18 @@ clitics. The principal noun rules are:
     For <em>-ani</em>, only the final <em>ye</em> is removed so the next pass applies
     the <em>-an</em> rule and its lexical guard (e.g. <em>irani</em> &rarr; <em>iran</em>,
     while <em>rohani</em> &rarr; <em>rohan</em> &rarr; <em>roh</em>).</li>
-<li>Derivational endings: <em>-gah</em>, <em>-ban</em>, <em>-gi</em>, <em>-yat</em>, <em>-yy</em>.
+<li>Derivational endings: <em>-gah</em>, <em>-gi</em>, <em>-yat</em>, <em>-yy</em>.
+    <em>-gah</em> requires at least four characters remaining so short
+    lexicalised compounds (<em>bashgah</em>, <em>dastgah</em>, <em>dadgah</em>)
+    are kept whole while longer forms (<em>daneshgah</em>, <em>forudgah</em>)
+    still strip.
     For <em>-gi</em> preceded by <em>nun</em> or <em>re</em> (which need not be in R1),
     only the final <em>ye</em> is removed so the root <em>gaf</em> is kept
     (e.g. <em>farhangi</em> &rarr; <em>farhang</em>, <em>ahangi</em> &rarr; <em>ahang</em>,
-    <em>bozorgi</em> &rarr; <em>bozorg</em>).</li>
+    <em>bozorgi</em> &rarr; <em>bozorg</em>); deleting all of <em>-gi</em>
+    requires at least four characters remaining (keeping <em>zendegi</em>,
+    <em>bastegi</em>, <em>haftegi</em> whole while still stripping longer forms
+    such as <em>khanevadegi</em> and <em>amadegi</em>).</li>
 </ul>
 
 <p>
@@ -160,7 +167,9 @@ possessive stripping.
 
 <ul>
 <li>Comparative and superlative: <em>-tarin</em>, <em>-tar</em>.</li>
-<li>Derivational: <em>-ane</em>, <em>-mand</em>, <em>-var</em>, <em>-nak</em>, <em>-gar</em>, <em>-in</em>.</li>
+<li>Derivational: <em>-ane</em>, <em>-mand</em>, <em>-var</em> (requiring at
+    least four characters remaining, keeping <em>khanevar</em>,
+    <em>sabzevar</em>, <em>ostovar</em> whole), <em>-nak</em>, <em>-gar</em>, <em>-in</em>.</li>
 <li>Relative: <em>-yy</em>.</li>
 </ul>
 
@@ -188,23 +197,27 @@ which they are.
 </li>
 </ul>
 
-<h2>Lexical -an guard</h2>
+<h2>Lexical stem guard</h2>
 
 <p>
-The suffix <em>-an</em> is productive as a plural marker but also occurs in many
-lexical stems (place names, common nouns, proper names) that should not be
-stripped. A probe routine runs at the start of each pass and sets a flag when
-it detects a lexical ending, blocking all rules that strip <em>-an</em>
-or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
+A probe routine runs at the start of each suffix pass and stops suffix
+stripping when the current stem matches a protected lexical form, allowing
+outer inflections (such as <em>-ha</em>, <em>-hay</em>, <em>-an</em>,
+<em>-tar</em>) to be removed first while preventing the stem itself from being
+over-stemmed into an unrelated word.
 </p>
 
 <p>Protection is applied to:</p>
 
 <ul>
-<li>Pattern-based suffixes: words ending in <em>-stan</em>, <em>-san</em>, <em>-ran</em>, <em>-van</em>.</li>
-<li>A curated word list including common place names and lexical nouns: see
-    the <code>AN_Exception</code> routine for the full list.  These are checked
-    as exact whole-word matches using <code>atlimit</code>.
+<li>Pattern-based lexical <em>-an</em> endings: words ending in
+    <em>-stan</em>, <em>-san</em>, <em>-ran</em>, <em>-van</em>.</li>
+<li>A curated word list including common place names, lexical <em>-an</em>
+    stems, non-participle <em>-deh</em>/<em>-teh</em> nouns (e.g.
+    <em>sadeh</em>, <em>hafteh</em>, <em>dasteh</em>, <em>reshteh</em>), and
+    other common words whose endings collide with unrelated stems: see the
+    <code>Lexical_Exception</code> routine for the full list.  These are
+    checked as exact whole-word matches using <code>atlimit</code>.
 </li>
 </ul>
 
@@ -222,9 +235,9 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
     <em>-eh</em> is only removed when the preceding character is <em>d</em> or <em>t</em>,
     preserving the large number of Persian and Arabic-origin words that
     legitimately end in <em>heh</em>.</li>
-<li><strong>Lexical <em>-an</em> guard</strong> &mdash; An explicit protection mechanism prevents
-    stripping of <em>-an</em> and related suffixes from place names, proper nouns,
-    and common lexical stems.</li>
+<li><strong>Lexical stem guard</strong> &mdash; An explicit protection mechanism prevents
+    stripping of lexical <em>-an</em> endings, non-participle <em>-deh</em>/<em>-teh</em>
+    nouns, and other common stems that would otherwise collide with unrelated words.</li>
 <li><strong>Length guards</strong> &mdash; Minimum stem-length checks on most rules to
     prevent damage to short words.</li>
 </ul>
@@ -232,6 +245,12 @@ or its extensions (<em>-yan</em>, <em>-gan</em>, <em>-ban</em>).
 <h2>History of functional changes to the algorithm</h2>
 
 <ul>
+<li>Snowball 3.3.0: <em>-gah</em>, <em>-var</em>, and full deletion of
+    <em>-gi</em> now require at least four characters remaining; <em>-ban</em>
+    was removed so <em>-b</em> + <em>-an</em> plurals are handled by
+    <em>-an</em>; and the per-pass lexical exception list was expanded to
+    protect common colliding stems (including non-participle
+    <em>-deh</em>/<em>-teh</em> nouns).</li>
 <li>Snowball 3.3.0: joined <em>mi-</em> and <em>nemi-</em> (without a ZWNJ) are
     now handled when the word contains no ZWNJ, ends in <em>dal</em>,
     <em>te</em>, or <em>mim</em>, and (for <em>mi-</em>) matches an allowed
